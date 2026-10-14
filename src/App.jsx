@@ -5,6 +5,7 @@ import { allPaletteColors, flags } from './data/flags.js';
 import { animalFacts } from './data/animalFacts.js';
 import { countryFacts } from './data/countryFacts.js';
 import { greetingRecordings } from './data/greetingRecordings.js';
+import { goodbyeRecordings } from './data/goodbyeRecordings.js';
 import { speechLanguages } from './data/speechLanguages.js';
 import ColorPalette from './components/ColorPalette.jsx';
 import FlagCanvas from './components/FlagCanvas.jsx';
@@ -138,6 +139,34 @@ function SpeechButton({ label, onSpeak }) {
   );
 }
 
+function PhraseFact({ heading, language, text, recording, onSpeak }) {
+  return (
+    <div>
+      <dt>
+        <MessageCircle size={16} />
+        {heading} in {language}
+      </dt>
+      <dd className="speakable-value">
+        <span>{text}</span>
+        <SpeechButton label={`Hear ${text}`} onSpeak={onSpeak} />
+      </dd>
+      {recording ? (
+        <p className="recording-credit">
+          Human recording:{' '}
+          {recording.clips.map((clipInfo, index) => (
+            <Fragment key={clipInfo.src}>
+              {index > 0 ? ', ' : ''}
+              <a href={clipInfo.sourceUrl} target="_blank" rel="noreferrer">
+                {clipInfo.credit}
+              </a>
+            </Fragment>
+          ))}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 function App() {
   const [selectedFlagId, setSelectedFlagId] = useState(null);
   const [selectedColor, setSelectedColor] = useState(allPaletteColors[0].hex);
@@ -171,6 +200,9 @@ function App() {
   const selectedCountryFact = selectedFlag ? countryFacts[selectedFlag.id] : null;
   const selectedGreetingRecording = selectedFlag
     ? greetingRecordings[selectedFlag.id] || null
+    : null;
+  const selectedGoodbyeRecording = selectedFlag
+    ? goodbyeRecordings[selectedFlag.id] || null
     : null;
   const selectedSpeechLanguage = selectedFlag
     ? speechLanguages[selectedFlag.id] || 'en-US'
@@ -490,14 +522,14 @@ function App() {
       audio.play().catch(handleError);
     });
 
-  const speakGreeting = async (text) => {
+  const speakGreeting = async (text, phraseRecording = selectedGreetingRecording) => {
     stopGreetingRecording();
 
     if (canUseSpeechSynthesis()) {
       window.speechSynthesis.cancel();
     }
 
-    if (!selectedGreetingRecording) {
+    if (!phraseRecording) {
       setSpeechMessage('Human recording not added yet, using browser voice.');
       speakText(text);
       return;
@@ -506,7 +538,7 @@ function App() {
     setSpeechMessage(`Playing human recording: ${text}`);
 
     try {
-      for (const clipInfo of selectedGreetingRecording.clips) {
+      for (const clipInfo of phraseRecording.clips) {
         await playGreetingClip(clipInfo);
       }
 
@@ -736,32 +768,20 @@ function App() {
                       />
                     </dd>
                   </div>
-                  <div>
-                    <dt>
-                      <MessageCircle size={16} />
-                      Hello in {selectedCountryFact.language}
-                    </dt>
-                    <dd className="speakable-value">
-                      <span>{selectedCountryFact.hello}</span>
-                      <SpeechButton
-                        label={`Hear ${selectedCountryFact.hello}`}
-                        onSpeak={() => speakGreeting(selectedCountryFact.hello)}
-                      />
-                    </dd>
-                    {selectedGreetingRecording ? (
-                      <p className="recording-credit">
-                        Human recording:{' '}
-                        {selectedGreetingRecording.clips.map((clipInfo, index) => (
-                          <Fragment key={clipInfo.src}>
-                            {index > 0 ? ', ' : ''}
-                            <a href={clipInfo.sourceUrl} target="_blank" rel="noreferrer">
-                              {clipInfo.credit}
-                            </a>
-                          </Fragment>
-                        ))}
-                      </p>
-                    ) : null}
-                  </div>
+                  <PhraseFact
+                    heading="Hello"
+                    language={selectedCountryFact.language}
+                    text={selectedCountryFact.hello}
+                    recording={selectedGreetingRecording}
+                    onSpeak={() => speakGreeting(selectedCountryFact.hello)}
+                  />
+                  <PhraseFact
+                    heading="Goodbye"
+                    language={selectedCountryFact.language}
+                    text={selectedCountryFact.goodbye}
+                    recording={selectedGoodbyeRecording}
+                    onSpeak={() => speakGreeting(selectedCountryFact.goodbye, selectedGoodbyeRecording)}
+                  />
                 </dl>
                 {visibleSpeechMessage ? (
                   <p className="speech-status" role="status">{visibleSpeechMessage}</p>

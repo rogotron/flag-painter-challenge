@@ -1,16 +1,4 @@
-const commonsAudioUrl = (fileName) =>
-  `https://commons.wikimedia.org/wiki/Special:Redirect/file/${fileName}`;
-
-const commonsSourceUrl = (fileName) =>
-  `https://commons.wikimedia.org/wiki/File:${fileName}`;
-
-const clip = (fileName, credit) => ({
-  credit,
-  sourceUrl: commonsSourceUrl(fileName),
-  src: commonsAudioUrl(fileName)
-});
-
-const recording = (...clips) => ({ clips });
+import { clip, recording } from './recordingUtils.js';
 
 const bonjour = clip('Fr-bonjour.ogg', 'Vion Nicolas / The Shtooka Project, CC BY 2.0 FR');
 const englishHello = clip('En-us-hello.ogg', 'Dvortygirl, public domain');

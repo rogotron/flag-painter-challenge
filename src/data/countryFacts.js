@@ -2,481 +2,577 @@ export const countryFacts = {
   france: {
     capital: 'Paris',
     language: 'French',
-    hello: 'Bonjour'
+    hello: 'Bonjour',
+    goodbye: 'Au revoir'
   },
   germany: {
     capital: 'Berlin',
     language: 'German',
-    hello: 'Hallo'
+    hello: 'Hallo',
+    goodbye: 'Tschuess'
   },
   italy: {
     capital: 'Rome',
     language: 'Italian',
-    hello: 'Ciao'
+    hello: 'Ciao',
+    goodbye: 'Ciao'
   },
   japan: {
     capital: 'Tokyo',
     language: 'Japanese',
-    hello: 'Konnichiwa'
+    hello: 'Konnichiwa',
+    goodbye: 'Sayonara'
   },
   bangladesh: {
     capital: 'Dhaka',
     language: 'Bengali',
-    hello: 'Nomoskar'
+    hello: 'Nomoskar',
+    goodbye: 'Bhalo thakben'
   },
   ukraine: {
     capital: 'Kyiv',
     language: 'Ukrainian',
-    hello: 'Pryvit'
+    hello: 'Pryvit',
+    goodbye: 'Do pobachennia'
   },
   poland: {
     capital: 'Warsaw',
     language: 'Polish',
-    hello: 'Czesc'
+    hello: 'Czesc',
+    goodbye: 'Do widzenia'
   },
   nigeria: {
     capital: 'Abuja',
     language: 'Hausa',
-    hello: 'Sannu'
+    hello: 'Sannu',
+    goodbye: 'Sai an jima'
   },
   ghana: {
     capital: 'Accra',
     language: 'Twi',
-    hello: 'Agoo'
+    hello: 'Agoo',
+    goodbye: 'Nante yie'
   },
   mexico: {
     capital: 'Mexico City',
     language: 'Spanish',
-    hello: 'Hola'
+    hello: 'Hola',
+    goodbye: 'Adios'
   },
   'south-africa': {
     capital: 'Pretoria',
     language: 'Zulu',
-    hello: 'Sawubona'
+    hello: 'Sawubona',
+    goodbye: 'Hamba kahle'
   },
   brazil: {
     capital: 'Brasilia',
     language: 'Portuguese',
-    hello: 'Ola'
+    hello: 'Ola',
+    goodbye: 'Tchau'
   },
   'united-states': {
     capital: 'Washington, D.C.',
     language: 'English',
-    hello: 'Hello'
+    hello: 'Hello',
+    goodbye: 'Goodbye'
   },
   kenya: {
     capital: 'Nairobi',
     language: 'Swahili',
-    hello: 'Jambo'
+    hello: 'Jambo',
+    goodbye: 'Kwaheri'
   },
   spain: {
     capital: 'Madrid',
     language: 'Spanish',
-    hello: 'Hola'
+    hello: 'Hola',
+    goodbye: 'Adios'
   },
   canada: {
     capital: 'Ottawa',
     language: 'English and French',
-    hello: 'Hello / Bonjour'
+    hello: 'Hello / Bonjour',
+    goodbye: 'Goodbye / Au revoir'
   },
   argentina: {
     capital: 'Buenos Aires',
     language: 'Spanish',
-    hello: 'Hola'
+    hello: 'Hola',
+    goodbye: 'Adios'
   },
   india: {
     capital: 'New Delhi',
     language: 'Hindi',
-    hello: 'Namaste'
+    hello: 'Namaste',
+    goodbye: 'Phir milenge'
   },
   greece: {
     capital: 'Athens',
     language: 'Greek',
-    hello: 'Yassas'
+    hello: 'Yassas',
+    goodbye: 'Yassas'
   },
   sweden: {
     capital: 'Stockholm',
     language: 'Swedish',
-    hello: 'Hej'
+    hello: 'Hej',
+    goodbye: 'Hej da'
   },
   switzerland: {
     capital: 'Bern',
     language: 'Swiss German',
-    hello: 'Gruezi'
+    hello: 'Gruezi',
+    goodbye: 'Adieu'
   },
   turkey: {
     capital: 'Ankara',
     language: 'Turkish',
-    hello: 'Merhaba'
+    hello: 'Merhaba',
+    goodbye: 'Gule gule'
   },
   croatia: {
     capital: 'Zagreb',
     language: 'Croatian',
-    hello: 'Bok'
+    hello: 'Bok',
+    goodbye: 'Dovidenja'
   },
   hungary: {
     capital: 'Budapest',
     language: 'Hungarian',
-    hello: 'Szia'
+    hello: 'Szia',
+    goodbye: 'Szia'
   },
   latvia: {
     capital: 'Riga',
     language: 'Latvian',
-    hello: 'Sveiki'
+    hello: 'Sveiki',
+    goodbye: 'Uz redzesanos'
   },
   lithuania: {
     capital: 'Vilnius',
     language: 'Lithuanian',
-    hello: 'Labas'
+    hello: 'Labas',
+    goodbye: 'Viso gero'
   },
   denmark: {
     capital: 'Copenhagen',
     language: 'Danish',
-    hello: 'Hej'
+    hello: 'Hej',
+    goodbye: 'Farvel'
   },
   greenland: {
     capital: 'Nuuk',
     language: 'Greenlandic',
-    hello: 'Aluu'
+    hello: 'Aluu',
+    goodbye: 'Takuss'
   },
   'north-korea': {
     capital: 'Pyongyang',
     language: 'Korean',
-    hello: 'Annyeonghaseyo'
+    hello: 'Annyeonghaseyo',
+    goodbye: 'Annyeonghi gyeseyo'
   },
   australia: {
     capital: 'Canberra',
     language: 'English',
-    hello: 'Hello'
+    hello: 'Hello',
+    goodbye: 'Goodbye'
   },
   russia: {
     capital: 'Moscow',
     language: 'Russian',
-    hello: 'Privet'
+    hello: 'Privet',
+    goodbye: 'Do svidaniya'
   },
   ethiopia: {
     capital: 'Addis Ababa',
     language: 'Amharic',
-    hello: 'Selam'
+    hello: 'Selam',
+    goodbye: 'Chaw'
   },
   suriname: {
     capital: 'Paramaribo',
     language: 'Dutch',
-    hello: 'Hallo'
+    hello: 'Hallo',
+    goodbye: 'Tot ziens'
   },
   bahamas: {
     capital: 'Nassau',
     language: 'English',
-    hello: 'Hello'
+    hello: 'Hello',
+    goodbye: 'Goodbye'
   },
   jamaica: {
     capital: 'Kingston',
     language: 'Jamaican Patois',
-    hello: 'Wah gwaan'
+    hello: 'Wah gwaan',
+    goodbye: 'Likkle more'
   },
   ireland: {
     capital: 'Dublin',
     language: 'Irish',
-    hello: 'Dia dhuit'
+    hello: 'Dia dhuit',
+    goodbye: 'Slan'
   },
   netherlands: {
     capital: 'Amsterdam',
     language: 'Dutch',
-    hello: 'Hallo'
+    hello: 'Hallo',
+    goodbye: 'Tot ziens'
   },
   belgium: {
     capital: 'Brussels',
     language: 'Dutch and French',
-    hello: 'Hallo / Bonjour'
+    hello: 'Hallo / Bonjour',
+    goodbye: 'Tot ziens / Au revoir'
   },
   austria: {
     capital: 'Vienna',
     language: 'German',
-    hello: 'Servus'
+    hello: 'Servus',
+    goodbye: 'Tschuess'
   },
   romania: {
     capital: 'Bucharest',
     language: 'Romanian',
-    hello: 'Buna'
+    hello: 'Buna',
+    goodbye: 'La revedere'
   },
   indonesia: {
     capital: 'Jakarta',
     language: 'Indonesian',
-    hello: 'Halo'
+    hello: 'Halo',
+    goodbye: 'Sampai jumpa'
   },
   vietnam: {
     capital: 'Hanoi',
     language: 'Vietnamese',
-    hello: 'Xin chao'
+    hello: 'Xin chao',
+    goodbye: 'Tam biet'
   },
   finland: {
     capital: 'Helsinki',
     language: 'Finnish',
-    hello: 'Hei'
+    hello: 'Hei',
+    goodbye: 'Nakemiin'
   },
   norway: {
     capital: 'Oslo',
     language: 'Norwegian',
-    hello: 'Hei'
+    hello: 'Hei',
+    goodbye: 'Ha det bra'
   },
   czechia: {
     capital: 'Prague',
     language: 'Czech',
-    hello: 'Ahoj'
+    hello: 'Ahoj',
+    goodbye: 'Na shledanou'
   },
   portugal: {
     capital: 'Lisbon',
     language: 'Portuguese',
-    hello: 'Ola'
+    hello: 'Ola',
+    goodbye: 'Tchau'
   },
   morocco: {
     capital: 'Rabat',
     language: 'Arabic',
-    hello: 'Salam'
+    hello: 'Salam',
+    goodbye: 'Ma\'a as-salama'
   },
   egypt: {
     capital: 'Cairo',
     language: 'Arabic',
-    hello: 'Ahlan'
+    hello: 'Ahlan',
+    goodbye: 'Ma\'a as-salama'
   },
   'south-korea': {
     capital: 'Seoul',
     language: 'Korean',
-    hello: 'Annyeonghaseyo'
+    hello: 'Annyeonghaseyo',
+    goodbye: 'Annyeonghi gyeseyo'
   },
   thailand: {
     capital: 'Bangkok',
     language: 'Thai',
-    hello: 'Sawatdee'
+    hello: 'Sawatdee',
+    goodbye: 'Laeo phop kan mai'
   },
   philippines: {
     capital: 'Manila',
     language: 'Filipino',
-    hello: 'Kumusta'
+    hello: 'Kumusta',
+    goodbye: 'Paalam'
   },
   'united-kingdom': {
     capital: 'London',
     language: 'English',
-    hello: 'Hello'
+    hello: 'Hello',
+    goodbye: 'Goodbye'
   },
   'new-zealand': {
     capital: 'Wellington',
     language: 'Maori',
-    hello: 'Kia ora'
+    hello: 'Kia ora',
+    goodbye: 'Haere ra'
   },
   china: {
     capital: 'Beijing',
     language: 'Mandarin',
-    hello: 'Ni hao'
+    hello: 'Ni hao',
+    goodbye: 'Zaijian'
   },
   colombia: {
     capital: 'Bogota',
     language: 'Spanish',
-    hello: 'Hola'
+    hello: 'Hola',
+    goodbye: 'Adios'
   },
   peru: {
     capital: 'Lima',
     language: 'Spanish',
-    hello: 'Hola'
+    hello: 'Hola',
+    goodbye: 'Adios'
   },
   'costa-rica': {
     capital: 'San Jose',
     language: 'Spanish',
-    hello: 'Hola'
+    hello: 'Hola',
+    goodbye: 'Adios'
   },
   'united-arab-emirates': {
     capital: 'Abu Dhabi',
     language: 'Arabic',
-    hello: 'Marhaba'
+    hello: 'Marhaba',
+    goodbye: 'Ma\'a as-salama'
   },
   iceland: {
     capital: 'Reykjavik',
     language: 'Icelandic',
-    hello: 'Hallo'
+    hello: 'Hallo',
+    goodbye: 'Bless'
   },
   chile: {
     capital: 'Santiago',
     language: 'Spanish',
-    hello: 'Hola'
+    hello: 'Hola',
+    goodbye: 'Adios'
   },
   cuba: {
     capital: 'Havana',
     language: 'Spanish',
-    hello: 'Hola'
+    hello: 'Hola',
+    goodbye: 'Adios'
   },
   israel: {
     capital: 'Jerusalem',
     language: 'Hebrew',
-    hello: 'Shalom'
+    hello: 'Shalom',
+    goodbye: 'Lehitraot'
   },
   pakistan: {
     capital: 'Islamabad',
     language: 'Urdu',
-    hello: 'Assalam-o-alaikum'
+    hello: 'Assalam-o-alaikum',
+    goodbye: 'Khuda hafiz'
   },
   singapore: {
     capital: 'Singapore',
     language: 'English',
-    hello: 'Hello'
+    hello: 'Hello',
+    goodbye: 'Goodbye'
   },
   venezuela: {
     capital: 'Caracas',
     language: 'Spanish',
-    hello: 'Hola'
+    hello: 'Hola',
+    goodbye: 'Adios'
   },
   mongolia: {
     capital: 'Ulaanbaatar',
     language: 'Mongolian',
-    hello: 'Sain uu'
+    hello: 'Sain uu',
+    goodbye: 'Bayartai'
   },
   england: {
     capital: 'London',
     language: 'English',
-    hello: 'Hello'
+    hello: 'Hello',
+    goodbye: 'Goodbye'
   },
   bolivia: {
     capital: 'Sucre and La Paz',
     language: 'Spanish',
-    hello: 'Hola'
+    hello: 'Hola',
+    goodbye: 'Adios'
   },
   cameroon: {
     capital: 'Yaounde',
     language: 'French and English',
-    hello: 'Bonjour / Hello'
+    hello: 'Bonjour / Hello',
+    goodbye: 'Au revoir / Goodbye'
   },
   palau: {
     capital: 'Ngerulmud',
     language: 'Palauan',
-    hello: 'Alii'
+    hello: 'Alii',
+    goodbye: 'Mechikung'
   },
   'trinidad-and-tobago': {
     capital: 'Port of Spain',
     language: 'English',
-    hello: 'Hello'
+    hello: 'Hello',
+    goodbye: 'Goodbye'
   },
   'timor-leste': {
     capital: 'Dili',
     language: 'Tetum',
-    hello: 'Bondia'
+    hello: 'Bondia',
+    goodbye: 'Ha\'u ba lai'
   },
   cyprus: {
     capital: 'Nicosia',
     language: 'Greek',
-    hello: 'Yassas'
+    hello: 'Yassas',
+    goodbye: 'Yassas'
   },
   albania: {
     capital: 'Tirana',
     language: 'Albanian',
-    hello: 'Pershendetje'
+    hello: 'Pershendetje',
+    goodbye: 'Mirupafshim'
   },
   kyrgyzstan: {
     capital: 'Bishkek',
     language: 'Kyrgyz',
-    hello: 'Salam'
+    hello: 'Salam',
+    goodbye: 'Jakshy kalyngyz'
   },
   kazakhstan: {
     capital: 'Astana',
     language: 'Kazakh',
-    hello: 'Salem'
+    hello: 'Salem',
+    goodbye: 'Sau bolynyz'
   },
   seychelles: {
     capital: 'Victoria',
     language: 'Seychellois Creole',
-    hello: 'Bonzour'
+    hello: 'Bonzour',
+    goodbye: 'Orevwar'
   },
   'cape-verde': {
     capital: 'Praia',
     language: 'Portuguese',
-    hello: 'Ola'
+    hello: 'Ola',
+    goodbye: 'Tchau'
   },
   mozambique: {
     capital: 'Maputo',
     language: 'Portuguese',
-    hello: 'Ola'
+    hello: 'Ola',
+    goodbye: 'Tchau'
   },
   'marshall-islands': {
     capital: 'Majuro',
     language: 'Marshallese',
-    hello: 'Iakwe'
+    hello: 'Iakwe',
+    goodbye: 'Iakwe'
   },
   gabon: {
     capital: 'Libreville',
     language: 'French',
-    hello: 'Bonjour'
+    hello: 'Bonjour',
+    goodbye: 'Au revoir'
   },
   bosnia: {
     capital: 'Sarajevo',
     language: 'Bosnian',
-    hello: 'Zdravo'
+    hello: 'Zdravo',
+    goodbye: 'Dovidenja'
   },
   nauru: {
     capital: 'Yaren',
     language: 'Nauruan',
-    hello: 'Ekamawir omo'
+    hello: 'Ekamawir omo',
+    goodbye: 'Tarawong'
   },
   'dominican-republic': {
     capital: 'Santo Domingo',
     language: 'Spanish',
-    hello: 'Hola'
+    hello: 'Hola',
+    goodbye: 'Adios'
   },
   honduras: {
     capital: 'Tegucigalpa',
     language: 'Spanish',
-    hello: 'Hola'
+    hello: 'Hola',
+    goodbye: 'Adios'
   },
   'sierra-leone': {
     capital: 'Freetown',
     language: 'Krio',
-    hello: 'Kushe'
+    hello: 'Kushe',
+    goodbye: 'A de go'
   },
   'st-kitts-and-nevis': {
     capital: 'Basseterre',
     language: 'English',
-    hello: 'Hello'
+    hello: 'Hello',
+    goodbye: 'Goodbye'
   },
   algeria: {
     capital: 'Algiers',
     language: 'Arabic',
-    hello: 'Salam'
+    hello: 'Salam',
+    goodbye: 'Ma\'a as-salama'
   },
   liberia: {
     capital: 'Monrovia',
     language: 'English',
-    hello: 'Hello'
+    hello: 'Hello',
+    goodbye: 'Goodbye'
   },
   'south-sudan': {
     capital: 'Juba',
     language: 'English',
-    hello: 'Hello'
+    hello: 'Hello',
+    goodbye: 'Goodbye'
   },
   sudan: {
     capital: 'Khartoum',
     language: 'Arabic',
-    hello: 'Salam'
+    hello: 'Salam',
+    goodbye: 'Ma\'a as-salama'
   },
   'vatican-city': {
     capital: 'Vatican City',
     language: 'Italian and Latin',
-    hello: 'Salve'
+    hello: 'Salve',
+    goodbye: 'Ciao / Vale'
   },
   uzbekistan: {
     capital: 'Tashkent',
     language: 'Uzbek',
-    hello: 'Salom'
+    hello: 'Salom',
+    goodbye: 'Xayr'
   },
   cambodia: {
     capital: 'Phnom Penh',
     language: 'Khmer',
-    hello: 'Susadei'
+    hello: 'Susadei',
+    goodbye: 'Lea sen haey'
   },
   laos: {
     capital: 'Vientiane',
     language: 'Lao',
-    hello: 'Sabaidee'
+    hello: 'Sabaidee',
+    goodbye: 'La kon'
   },
   myanmar: {
     capital: 'Naypyidaw',
     language: 'Burmese',
-    hello: 'Mingalaba'
+    hello: 'Mingalaba',
+    goodbye: 'Bye bye'
   }
 };
