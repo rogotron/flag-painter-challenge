@@ -42,8 +42,19 @@ const recordingsByLanguage = {
   )
 };
 
+// Countries whose farewell differs from the one recorded for their language above.
+const portugueseAdeus = recording(clip('Pt%20adeus.ogg', 'Memie, CC BY-SA 3.0'));
+const recordingsByCountry = {
+  angola: portugueseAdeus,
+  'sao-tome-and-principe': portugueseAdeus,
+  andorra: recording(clip(encodeURIComponent('Ca-Adéu.mp3'), 'gonsalet, CC BY-SA 4.0'))
+};
+
 export const goodbyeRecordings = Object.fromEntries(
   Object.entries(countryFacts)
-    .filter(([, fact]) => recordingsByLanguage[fact.language])
-    .map(([countryId, fact]) => [countryId, recordingsByLanguage[fact.language]])
+    .map(([countryId, fact]) => [
+      countryId,
+      recordingsByCountry[countryId] || recordingsByLanguage[fact.language]
+    ])
+    .filter(([, phraseRecording]) => phraseRecording)
 );

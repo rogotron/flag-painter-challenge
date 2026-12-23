@@ -574,5 +574,29 @@ export const countryFacts = {
     language: 'Burmese',
     hello: 'Mingalaba',
     goodbye: 'Bye bye'
+  },
+  angola: {
+    capital: 'Luanda',
+    language: 'Portuguese',
+    hello: 'Olá!',
+    goodbye: 'Adeus!'
+  },
+  'sao-tome-and-principe': {
+    capital: 'São Tomé',
+    language: 'Portuguese',
+    hello: 'Olá!',
+    goodbye: 'Adeus!'
+  },
+  andorra: {
+    capital: 'Andorra la Vella',
+    language: 'Catalan',
+    hello: 'Hola!',
+    goodbye: 'Adéu!'
+  },
+  'antigua-and-barbuda': {
+    capital: 'St. John\'s',
+    language: 'English',
+    hello: 'Hello!',
+    goodbye: 'Goodbye!'
   }
 };

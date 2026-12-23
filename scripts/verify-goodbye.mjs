@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import { countryFacts } from '../src/data/countryFacts.js';
 import { goodbyeRecordings } from '../src/data/goodbyeRecordings.js';
-import { speechLanguages } from '../src/data/speechLanguages.js';
+import { planSpeech } from '../src/audio/speechPlan.js';
 import { flags } from '../src/data/flags.js';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -14,11 +14,11 @@ for (const mobile of [false,true]) {
     window.played = []; window.spoken = []; window.paused = []; window.audioMode = 'success';
     window.Audio = class extends EventTarget {
       constructor(src) { super(); this.src=src;this.currentTime=0; }
-      play() { window.played.push(this.src); if(window.audioMode==='error')return Promise.reject(new Error('offline')); if(window.audioMode==='success')this.timer=setTimeout(()=>this.dispatchEvent(new Event('ended')),20); return Promise.resolve(); }
+      play() { window.played.push(this.src); if(window.audioMode==='error')return Promise.reject(new Error('offline')); if(window.audioMode==='success')this.timer=setTimeout(()=>this.onended?.(),20); return Promise.resolve(); }
       pause() { clearTimeout(this.timer); window.paused.push(this.src); }
     };
     window.SpeechSynthesisUtterance = class { constructor(text){this.text=text;} };
-    Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[],cancel(){},speak(u){window.spoken.push({text:u.text,lang:u.lang,rate:u.rate});}}});
+    Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[],cancel(){},speak(u){if(u.volume===0)return;window.spoken.push({text:u.text,lang:u.lang,rate:u.rate});}}});
   });
   const page = await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -46,7 +46,7 @@ for (const mobile of [false,true]) {
       assert.deepEqual(await page.evaluate(()=>window.played),clips.map(c=>c.src));
       assert.equal(await bye.locator('.recording-credit a').count(),clips.length);
     } else {
-      assert.deepEqual(await page.evaluate(()=>window.spoken),[{text:fact.goodbye,lang:speechLanguages[flag.id],rate:0.78}]);
+      assert.deepEqual(await page.evaluate(()=>window.spoken),planSpeech(flag.id,'goodbye',[]).map(({text,lang})=>({text,lang,rate:0.78})));
       assert.equal(await bye.locator('.recording-credit').count(),0);
     }
     await click(page.getByRole('button',{name:'Back to country select'}));

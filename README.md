@@ -24,6 +24,14 @@ npm run build
 - `src/components/CountrySelect.jsx` renders country cards and difficulty filters.
 - `src/styles.css` contains the responsive game styling.
 
+## Pronunciation
+
+- `src/audio/player.js` plays a human recording when there is one and falls back to the computer voice.
+- `src/audio/speechPlan.js` chooses the words, language and voice.
+- `src/data/speakAs.js` holds optional spoken text for names, capitals and greetings, separate from the text on screen.
+- `/voice-test` is a parent-only page, not linked from the game, for hearing every field on a device.
+- `node scripts/verify-speech.mjs` checks the speech data and voice rules.
+
 ## Flag Data Model
 
 Every flag in `src/data/flags.js` has:

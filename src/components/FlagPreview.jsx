@@ -1,8 +1,10 @@
 import SvgRegion from './SvgRegion.jsx';
 
 function FlagPreview({ flag }) {
+  const [, , width, height] = flag.viewBox.split(' ');
+
   return (
-    <svg className="mini-flag-svg" viewBox={flag.viewBox} aria-hidden="true">
+    <svg className="mini-flag-svg" viewBox={flag.viewBox} style={{ aspectRatio: `${width} / ${height}` }} aria-hidden="true">
       {flag.regions.map((region) => (
         <SvgRegion
           key={region.id}

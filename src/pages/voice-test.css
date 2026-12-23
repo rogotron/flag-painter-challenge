@@ -1,0 +1,68 @@
+.voice-test {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #ffffff;
+  color: #111111;
+}
+
+.voice-test h2 {
+  margin: 24px 0 6px;
+  font-size: 1.1rem;
+}
+
+.voice-test table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.voice-test th,
+.voice-test td {
+  padding: 8px;
+  border: 1px solid #c5ccd6;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.voice-test th {
+  width: 96px;
+}
+
+.voice-test td:nth-child(2) {
+  width: 22%;
+}
+
+.voice-test .flagged {
+  background: #fff4c7;
+}
+
+.voice-part em {
+  display: block;
+  font-weight: 700;
+}
+
+.voice-actions {
+  width: 130px;
+}
+
+.voice-actions button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 6px;
+  border: 2px solid #111111;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111111;
+  font: inherit;
+  cursor: pointer;
+}
+
+.voice-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 12px;
+}

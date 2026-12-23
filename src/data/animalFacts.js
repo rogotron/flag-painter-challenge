@@ -382,5 +382,21 @@ export const animalFacts = {
   myanmar: {
     animal: 'Green peafowl',
     fact: 'The green peafowl is a shining symbol of Myanmar and fans out shimmering tail feathers like a rainbow.'
+  },
+  angola: {
+    animal: 'Giant sable antelope',
+    fact: 'The rare giant sable antelope, or palanca negra gigante, has huge curved horns and is a national symbol of Angola.'
+  },
+  'sao-tome-and-principe': {
+    animal: 'Sea turtle',
+    fact: 'Sea turtles crawl onto the beaches to lay their eggs. This tiny country is made of two main islands near the equator.'
+  },
+  andorra: {
+    animal: 'Pyrenean chamois',
+    fact: 'This nimble goat-antelope, called an isard, leaps along the cliffs of Andorra, a tiny country high in the Pyrenees between France and Spain.'
+  },
+  'antigua-and-barbuda': {
+    animal: 'Frigatebird',
+    fact: 'Barbuda has one of the world\'s biggest frigatebird colonies, and the males puff up a giant red throat pouch to show off.'
   }
 };

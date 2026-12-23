@@ -6,7 +6,12 @@ import { animalFacts } from './data/animalFacts.js';
 import { countryFacts } from './data/countryFacts.js';
 import { greetingRecordings } from './data/greetingRecordings.js';
 import { goodbyeRecordings } from './data/goodbyeRecordings.js';
-import { speechLanguages } from './data/speechLanguages.js';
+import {
+  SPEECH_NOT_SUPPORTED_MESSAGE,
+  canUseSpeechSynthesis,
+  pronounce,
+  stopPronunciation
+} from './audio/player.js';
 import ColorPalette from './components/ColorPalette.jsx';
 import FlagCanvas from './components/FlagCanvas.jsx';
 import CountrySelect from './components/CountrySelect.jsx';
@@ -24,10 +29,7 @@ const formatTime = (totalSeconds) => {
   return `${minutes}:${seconds}`;
 };
 
-const KID_SPEECH_RATE = 0.78;
 const COMPLETED_FLAGS_STORAGE_KEY = 'completedFlags';
-const SPEECH_NOT_SUPPORTED_MESSAGE =
-  'Browser voice pronunciation is not supported in this browser.';
 
 const readCompletedFlagNames = () => {
   if (typeof window === 'undefined') {
@@ -91,23 +93,6 @@ const fireSuccessConfetti = () => {
     angle: 122,
     origin: { x: 1, y: 1 }
   });
-};
-
-const canUseSpeechSynthesis = () =>
-  typeof window !== 'undefined' &&
-  'speechSynthesis' in window &&
-  'SpeechSynthesisUtterance' in window;
-
-const findVoiceForLanguage = (languageCode) => {
-  const voices = window.speechSynthesis.getVoices();
-  const normalizedLanguage = languageCode.toLowerCase();
-  const baseLanguage = normalizedLanguage.split('-')[0];
-
-  return (
-    voices.find((voice) => voice.lang.toLowerCase() === normalizedLanguage) ||
-    voices.find((voice) => voice.lang.toLowerCase().startsWith(`${baseLanguage}-`)) ||
-    null
-  );
 };
 
 const shuffleFlags = (items) => {
@@ -189,7 +174,6 @@ function App() {
   const [isAdvancing, setIsAdvancing] = useState(false);
   const [isPassportOpen, setIsPassportOpen] = useState(false);
   const advanceTimeoutRef = useRef(null);
-  const greetingAudioRef = useRef(null);
   const isAdvancingRef = useRef(false);
 
   const selectedFlag = useMemo(
@@ -204,24 +188,10 @@ function App() {
   const selectedGoodbyeRecording = selectedFlag
     ? goodbyeRecordings[selectedFlag.id] || null
     : null;
-  const selectedSpeechLanguage = selectedFlag
-    ? speechLanguages[selectedFlag.id] || 'en-US'
-    : 'en-US';
   const [speechMessage, setSpeechMessage] = useState('');
   const speechSupported = canUseSpeechSynthesis();
   const visibleSpeechMessage =
     speechMessage || (!speechSupported && selectedFlag ? SPEECH_NOT_SUPPORTED_MESSAGE : '');
-
-  const stopGreetingRecording = () => {
-    const currentClip = greetingAudioRef.current;
-
-    if (!currentClip) {
-      return;
-    }
-
-    currentClip.abort();
-    greetingAudioRef.current = null;
-  };
 
   useEffect(() => {
     if (!timerRunning) {
@@ -240,15 +210,11 @@ function App() {
       window.clearTimeout(advanceTimeoutRef.current);
     }
 
-    stopGreetingRecording();
-
-    if (canUseSpeechSynthesis()) {
-      window.speechSynthesis.cancel();
-    }
+    stopPronunciation();
   }, []);
 
   useEffect(() => {
-    stopGreetingRecording();
+    stopPronunciation();
     setSpeechMessage('');
   }, [selectedFlag]);
 
@@ -452,106 +418,8 @@ function App() {
     chooseCountry(firstFlag, playList.length > 0 ? playList : flags);
   };
 
-  const speakText = (text, languageCode = selectedSpeechLanguage) => {
-    if (!speechSupported) {
-      setSpeechMessage(SPEECH_NOT_SUPPORTED_MESSAGE);
-      return;
-    }
-
-    const utterance = new SpeechSynthesisUtterance(text);
-    const voice = findVoiceForLanguage(languageCode);
-
-    if (voice) {
-      utterance.voice = voice;
-    }
-
-    utterance.lang = voice?.lang || languageCode;
-    utterance.rate = KID_SPEECH_RATE;
-    utterance.pitch = 1;
-    utterance.onstart = () => setSpeechMessage(`Playing: ${text}`);
-    utterance.onend = () => setSpeechMessage('');
-    utterance.onerror = () => {
-      setSpeechMessage('Audio pronunciation could not play. Try again.');
-    };
-
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utterance);
-  };
-
-  const playGreetingClip = (clipInfo) =>
-    new Promise((resolve, reject) => {
-      if (typeof Audio === 'undefined') {
-        reject(new Error('Audio element is not available.'));
-        return;
-      }
-
-      const audio = new Audio(clipInfo.src);
-
-      const cleanup = () => {
-        audio.removeEventListener('ended', handleEnded);
-        audio.removeEventListener('error', handleError);
-
-        if (greetingAudioRef.current?.audio === audio) {
-          greetingAudioRef.current = null;
-        }
-      };
-
-      const handleEnded = () => {
-        cleanup();
-        resolve();
-      };
-
-      const handleError = () => {
-        cleanup();
-        reject(new Error('Greeting recording could not play.'));
-      };
-
-      const abort = () => {
-        const abortError = new Error('Greeting recording stopped.');
-        abortError.name = 'AbortError';
-
-        audio.pause();
-        audio.currentTime = 0;
-        cleanup();
-        reject(abortError);
-      };
-
-      audio.addEventListener('ended', handleEnded);
-      audio.addEventListener('error', handleError);
-      greetingAudioRef.current = { abort, audio };
-      audio.play().catch(handleError);
-    });
-
-  const speakGreeting = async (text, phraseRecording = selectedGreetingRecording) => {
-    stopGreetingRecording();
-
-    if (canUseSpeechSynthesis()) {
-      window.speechSynthesis.cancel();
-    }
-
-    if (!phraseRecording) {
-      setSpeechMessage('Human recording not added yet, using browser voice.');
-      speakText(text);
-      return;
-    }
-
-    setSpeechMessage(`Playing human recording: ${text}`);
-
-    try {
-      for (const clipInfo of phraseRecording.clips) {
-        await playGreetingClip(clipInfo);
-      }
-
-      setSpeechMessage('');
-    } catch (error) {
-      if (error.name === 'AbortError') {
-        return;
-      }
-
-      setSpeechMessage('Recording unavailable, using browser voice.');
-      speakText(text);
-    }
-  };
+  const speakField = (field) =>
+    pronounce({ countryId: selectedFlag.id, field, onStatus: setSpeechMessage });
 
   if (gameMode === 'reveal') {
     return <RevealMode flags={flags} onExit={() => setGameMode('paint')} />;
@@ -664,7 +532,7 @@ function App() {
               <h1>{selectedFlag.name}</h1>
               <SpeechButton
                 label={`Hear ${selectedFlag.name}`}
-                onSpeak={() => speakText(selectedFlag.name)}
+                onSpeak={() => speakField('name')}
               />
             </div>
           </div>
@@ -764,7 +632,7 @@ function App() {
                       <span>{selectedCountryFact.capital}</span>
                       <SpeechButton
                         label={`Hear ${selectedCountryFact.capital}`}
-                        onSpeak={() => speakText(selectedCountryFact.capital)}
+                        onSpeak={() => speakField('capital')}
                       />
                     </dd>
                   </div>
@@ -773,14 +641,14 @@ function App() {
                     language={selectedCountryFact.language}
                     text={selectedCountryFact.hello}
                     recording={selectedGreetingRecording}
-                    onSpeak={() => speakGreeting(selectedCountryFact.hello)}
+                    onSpeak={() => speakField('hello')}
                   />
                   <PhraseFact
                     heading="Goodbye"
                     language={selectedCountryFact.language}
                     text={selectedCountryFact.goodbye}
                     recording={selectedGoodbyeRecording}
-                    onSpeak={() => speakGreeting(selectedCountryFact.goodbye, selectedGoodbyeRecording)}
+                    onSpeak={() => speakField('goodbye')}
                   />
                 </dl>
                 {visibleSpeechMessage ? (

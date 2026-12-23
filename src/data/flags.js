@@ -8,6 +8,14 @@
 const COLORS = {
   black: '#111111',
   blue: '#1f5fbf',
+  andorraBlue: '#10069f',
+  andorraRed: '#d50032',
+  andorraYellow: '#fedd00',
+  angolaRed: '#cc092f',
+  angolaYellow: '#ffcb00',
+  antiguaBlue: '#0072c6',
+  antiguaRed: '#ce1126',
+  antiguaYellow: '#fcd116',
   argentinaBlue: '#75aadb',
   australiaNavy: '#012169',
   bahamasAqua: '#00abc9',
@@ -19,7 +27,11 @@ const COLORS = {
   green: '#168a4a',
   latviaRed: '#9e1b32',
   orange: '#f28c28',
+  pureBlack: '#000000',
   red: '#d62828',
+  saoTomeGreen: '#12ad2b',
+  saoTomeRed: '#d21034',
+  saoTomeYellow: '#ffce00',
   surinameGreen: '#377e3f',
   surinameRed: '#b40a2d',
   saffron: '#ff9933',
@@ -1596,6 +1608,74 @@ export const flags = [
       region({ id: 'green-stripe', label: 'Middle green stripe', type: 'rect', attrs: { x: 0, y: 66.67, width: 300, height: 66.67 }, correctColor: COLORS.green, hint: 'Green is the middle stripe.' }),
       region({ id: 'red-stripe', label: 'Bottom red stripe', type: 'rect', attrs: { x: 0, y: 133.34, width: 300, height: 66.66 }, correctColor: COLORS.red, hint: 'Red is the bottom stripe.' }),
       region({ id: 'white-star', label: 'Big white star', type: 'polygon', attrs: { points: starPoints(150, 105, 58, 24) }, correctColor: COLORS.white, strokeWidth: 2, hint: 'The big star in the center is white.' })
+    ]
+  },
+  {
+    ...flagBase,
+    id: 'angola',
+    name: 'Angola',
+    difficulty: 'medium',
+    mapPosition: { x: 51, y: 69 },
+    palette: [{ name: 'Red', hex: COLORS.angolaRed }, { name: 'Black', hex: COLORS.pureBlack }, { name: 'Yellow', hex: COLORS.angolaYellow }],
+    previewColors: [COLORS.angolaRed, COLORS.angolaYellow, COLORS.pureBlack],
+    regions: [
+      region({ id: 'red-stripe', label: 'Top red stripe', type: 'rect', attrs: { x: 0, y: 0, width: 300, height: 100 }, correctColor: COLORS.angolaRed, hint: 'Red is the top half.' }),
+      region({ id: 'black-stripe', label: 'Bottom black stripe', type: 'rect', attrs: { x: 0, y: 100, width: 300, height: 100 }, correctColor: COLORS.pureBlack, hint: 'Black is the bottom half.' }),
+      region({ id: 'yellow-gear', label: 'Half gear wheel', type: 'path', attrs: { d: 'M147.3 33.7 A67 67 0 0 1 162.7 37.7 L158.6 47.9 A56 56 0 0 1 170.3 54.2 L176.6 45.3 A67 67 0 0 1 188.4 55.9 L180.1 63.1 A56 56 0 0 1 187.6 74.1 L197.4 69 A67 67 0 0 1 203 83.8 L192.3 86.5 A56 56 0 0 1 194 99.6 L205 99.5 A67 67 0 0 1 203.2 115.3 L192.5 112.8 A56 56 0 0 1 188 125.2 L197.8 130.2 A67 67 0 0 1 189 143.4 L180.6 136.3 A56 56 0 0 1 170.9 145.3 L177.4 154.2 A67 67 0 0 1 163.5 161.9 L159.3 151.8 A56 56 0 0 1 146.6 155.3 L148.3 166.2 A67 67 0 0 1 132.4 166.8 L133.3 155.8 A56 56 0 0 1 120.3 153.1 L116.9 163.6 A67 67 0 0 1 102.5 156.8 L116.8 133.9 A40 40 0 1 0 143.6 60.4 Z' }, correctColor: COLORS.angolaYellow, strokeWidth: 2, hint: 'The half gear wheel is yellow, for people who work in factories.' }),
+      region({ id: 'yellow-machete', label: 'Machete', type: 'path', attrs: { d: 'M114 98 L186.6 154.6 L184.8 157 L209.8 175.6 Q213.2 184.4 203.2 184.4 L178.2 165.8 L176.4 168.2 L117.1 124 Q105.4 112.8 114 98 Z' }, correctColor: COLORS.angolaYellow, strokeWidth: 2, hint: 'The farming tool crossing the gear is yellow too.' }),
+      region({ id: 'yellow-star', label: 'Yellow star', type: 'polygon', attrs: { points: starPoints(145, 82, 21, 8.5) }, correctColor: COLORS.angolaYellow, strokeWidth: 2, hint: 'The star inside the gear is yellow.' })
+    ]
+  },
+  {
+    viewBox: '0 0 400 200',
+    id: 'sao-tome-and-principe',
+    name: 'São Tomé and Príncipe',
+    difficulty: 'medium',
+    mapPosition: { x: 43, y: 66 },
+    palette: [{ name: 'Green', hex: COLORS.saoTomeGreen }, { name: 'Yellow', hex: COLORS.saoTomeYellow }, { name: 'Red', hex: COLORS.saoTomeRed }, { name: 'Black', hex: COLORS.pureBlack }],
+    previewColors: [COLORS.saoTomeGreen, COLORS.saoTomeYellow, COLORS.saoTomeRed],
+    regions: [
+      region({ id: 'top-green-stripe', label: 'Top green stripe', type: 'rect', attrs: { x: 0, y: 0, width: 400, height: 57.14 }, correctColor: COLORS.saoTomeGreen, hint: 'Green is the top stripe.' }),
+      region({ id: 'yellow-stripe', label: 'Wide yellow stripe', type: 'rect', attrs: { x: 0, y: 57.14, width: 400, height: 85.72 }, correctColor: COLORS.saoTomeYellow, hint: 'The wide middle stripe is yellow.' }),
+      region({ id: 'bottom-green-stripe', label: 'Bottom green stripe', type: 'rect', attrs: { x: 0, y: 142.86, width: 400, height: 57.14 }, correctColor: COLORS.saoTomeGreen, hint: 'Green is on the bottom too.' }),
+      region({ id: 'red-triangle', label: 'Red triangle', type: 'polygon', attrs: { points: '0,0 100,100 0,200' }, correctColor: COLORS.saoTomeRed, hint: 'The triangle at the flagpole is red.' }),
+      region({ id: 'left-star', label: 'Left star', type: 'polygon', attrs: { points: starPoints(200, 103.3, 34.2, 13.1) }, correctColor: COLORS.pureBlack, strokeWidth: 2, hint: 'There are two black stars, one for each island.' }),
+      region({ id: 'right-star', label: 'Right star', type: 'polygon', attrs: { points: starPoints(300, 103.3, 34.2, 13.1) }, correctColor: COLORS.pureBlack, strokeWidth: 2, hint: 'There are two black stars, one for each island.' })
+    ]
+  },
+  {
+    viewBox: '0 0 300 210',
+    id: 'andorra',
+    name: 'Andorra',
+    difficulty: 'hard',
+    mapPosition: { x: 48, y: 38 },
+    palette: [{ name: 'Blue', hex: COLORS.andorraBlue }, { name: 'Yellow', hex: COLORS.andorraYellow }, { name: 'Red', hex: COLORS.andorraRed }],
+    previewColors: [COLORS.andorraBlue, COLORS.andorraYellow, COLORS.andorraRed],
+    regions: [
+      region({ id: 'blue-stripe', label: 'Left blue stripe', type: 'rect', attrs: { x: 0, y: 0, width: 96, height: 210 }, correctColor: COLORS.andorraBlue, hint: 'Blue is next to the flagpole. The shield is what tells Andorra apart from Chad and Romania!' }),
+      region({ id: 'yellow-stripe', label: 'Middle yellow stripe', type: 'rect', attrs: { x: 96, y: 0, width: 108, height: 210 }, correctColor: COLORS.andorraYellow, hint: 'Yellow is in the middle, and it is a tiny bit wider.' }),
+      region({ id: 'red-stripe', label: 'Right red stripe', type: 'rect', attrs: { x: 204, y: 0, width: 96, height: 210 }, correctColor: COLORS.andorraRed, hint: 'Red goes on the free end.' }),
+      region({ id: 'shield-top-left', label: 'Top left of the shield', type: 'path', attrs: { d: 'M106 53 H150 V105 H106 Z' }, correctColor: COLORS.andorraRed, strokeWidth: 3, hint: 'This part of the shield is red.' }),
+      region({ id: 'shield-top-right', label: 'Top right of the shield', type: 'path', attrs: { d: 'M150 53 H194 V105 H150 Z' }, correctColor: COLORS.andorraYellow, strokeWidth: 3, hint: 'This part of the shield is golden yellow.' }),
+      region({ id: 'shield-bottom-left', label: 'Bottom left of the shield', type: 'path', attrs: { d: 'M106 105 H150 V164 C128 158 106 146 106 124 Z' }, correctColor: COLORS.andorraYellow, strokeWidth: 3, hint: 'This part of the shield is golden yellow.' }),
+      region({ id: 'shield-bottom-right', label: 'Bottom right of the shield', type: 'path', attrs: { d: 'M150 105 H194 V124 C194 146 172 158 150 164 Z' }, correctColor: COLORS.andorraYellow, strokeWidth: 3, hint: 'This part of the shield is golden yellow.' })
+    ]
+  },
+  {
+    ...flagBase,
+    id: 'antigua-and-barbuda',
+    name: 'Antigua and Barbuda',
+    difficulty: 'medium',
+    mapPosition: { x: 34, y: 52 },
+    palette: [{ name: 'Red', hex: COLORS.antiguaRed }, { name: 'Black', hex: COLORS.pureBlack }, { name: 'Blue', hex: COLORS.antiguaBlue }, color('white'), { name: 'Yellow', hex: COLORS.antiguaYellow }],
+    previewColors: [COLORS.antiguaRed, COLORS.pureBlack, COLORS.antiguaBlue],
+    regions: [
+      region({ id: 'left-red', label: 'Left red triangle', type: 'polygon', attrs: { points: '0,0 150,200 0,200' }, correctColor: COLORS.antiguaRed, hint: 'Red is on the left side of the big V.' }),
+      region({ id: 'right-red', label: 'Right red triangle', type: 'polygon', attrs: { points: '300,0 300,200 150,200' }, correctColor: COLORS.antiguaRed, hint: 'Red is on the right side of the big V.' }),
+      region({ id: 'black-band', label: 'Black band', type: 'polygon', attrs: { points: '0,0 300,0 241.3,78.3 58.7,78.3' }, correctColor: COLORS.pureBlack, hint: 'Black is the big band at the top of the V.' }),
+      region({ id: 'blue-band', label: 'Blue band', type: 'polygon', attrs: { points: '58.7,78.3 241.3,78.3 208.7,121.7 91.3,121.7' }, correctColor: COLORS.antiguaBlue, hint: 'The middle band is blue, like the Caribbean Sea.' }),
+      region({ id: 'white-band', label: 'White band', type: 'polygon', attrs: { points: '91.3,121.7 208.7,121.7 150,200' }, correctColor: COLORS.white, hint: 'White fills the point of the V, like a sandy beach.' }),
+      region({ id: 'yellow-sun', label: 'Rising sun', type: 'polygon', attrs: { points: '84.8,78.3 118,71.9 89.8,53.3 122.9,60.2 103.9,32.2 131.9,51.2 125,18.1 143.6,46.3 150,13.1 156.4,46.3 175,18.1 168.1,51.2 196.1,32.2 177.1,60.2 210.2,53.3 182,71.9 215.2,78.3' }, correctColor: COLORS.antiguaYellow, strokeWidth: 2, hint: 'The rising sun is yellow, for a new day.' })
     ]
   }
 ];

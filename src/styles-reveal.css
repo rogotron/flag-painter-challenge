@@ -12,7 +12,7 @@
 .reveal-stage {
   position: relative;
   width: min(560px, 100%);
-  aspect-ratio: 3 / 2; /* matches the 0 0 300 200 flag viewBox */
+  aspect-ratio: 3 / 2; /* default; FlagCoverGrid sets each flag's own ratio */
   margin: 0 auto;
 }
 

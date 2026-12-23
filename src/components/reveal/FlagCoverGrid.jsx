@@ -9,8 +9,10 @@ const PANELS = [
 ];
 
 function FlagCoverGrid({ flag, revealedPanels, onRevealPanel, disabled = false }) {
+  const [, , width, height] = flag.viewBox.split(' ');
+
   return (
-    <div className="reveal-stage">
+    <div className="reveal-stage" style={{ aspectRatio: `${width} / ${height}` }}>
       {/* Bottom layer: the fully colored, read-only flag. */}
       <svg
         className="reveal-flag-svg"
