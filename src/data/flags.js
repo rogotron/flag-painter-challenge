@@ -5,7 +5,7 @@
 // 3. Put SVG-specific values inside attrs so the renderer can stay reusable.
 // 4. Simplify detailed emblems into clean, tappable placeholder regions for young players.
 
-const COLORS = {
+export const COLORS = {
   black: '#111111',
   blue: '#1f5fbf',
   andorraBlue: '#10069f',
@@ -41,9 +41,9 @@ const COLORS = {
   yellow: '#f5c542'
 };
 
-const color = (name) => ({ name, hex: COLORS[name] });
+export const color = (name) => ({ name, hex: COLORS[name] });
 
-const starPoints = (cx, cy, outer, inner, points = 5) => {
+export const starPoints = (cx, cy, outer, inner, points = 5) => {
   const step = Math.PI / points;
   const start = -Math.PI / 2;
 
@@ -74,7 +74,7 @@ const usStarPath = () => {
   return stars.join(' ');
 };
 
-const region = ({
+export const region = ({
   id,
   label,
   type,

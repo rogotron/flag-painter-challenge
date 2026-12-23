@@ -1,5 +1,5 @@
 import { countryFacts } from '../data/countryFacts.js';
-import { flags } from '../data/flags.js';
+import { allFlags } from '../data/libraryFlags.js';
 import { goodbyeRecordings } from '../data/goodbyeRecordings.js';
 import { greetingRecordings } from '../data/greetingRecordings.js';
 import { speakAs } from '../data/speakAs.js';
@@ -119,7 +119,7 @@ const planPart = (part, voices, forcePhonetic) => {
   return { text: part.text, lang: part.lang, voice: null, match: 'none' };
 };
 
-const flagById = Object.fromEntries(flags.map((flag) => [flag.id, flag]));
+const flagById = Object.fromEntries(allFlags.map((flag) => [flag.id, flag]));
 
 export const getDisplayText = (countryId, field) =>
   field === 'name' ? flagById[countryId].name : countryFacts[countryId][field];
@@ -142,6 +142,11 @@ export const getSpokenParts = (countryId, field) => {
   const phrases = Array.isArray(override) ? override : [override || { text: displayText }];
   return phrases.map((phrase) => ({ lang: speechLanguages[countryId] || GAME_LANGUAGE, ...phrase }));
 };
+
+// Any English sentence, such as a fun fact.
+export const planText = (text, voices) => [
+  { requestedLang: GAME_LANGUAGE, ...planPart({ text, lang: GAME_LANGUAGE }, voices, false) }
+];
 
 // match is one of:
 //   exact     a voice for this language and region

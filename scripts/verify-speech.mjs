@@ -4,6 +4,7 @@ import { SPEECH_FIELDS, getSpokenParts, planSpeech } from '../src/audio/speechPl
 import { animalFacts } from '../src/data/animalFacts.js';
 import { countryFacts } from '../src/data/countryFacts.js';
 import { flags } from '../src/data/flags.js';
+import { allFlags } from '../src/data/libraryFlags.js';
 import { speakAs } from '../src/data/speakAs.js';
 import { speechLanguages } from '../src/data/speechLanguages.js';
 
@@ -15,7 +16,7 @@ const ids = flags.map((flag) => flag.id);
 for (const data of [countryFacts, animalFacts, speechLanguages]) {
   assert.deepEqual(Object.keys(data).sort(), [...ids].sort());
 }
-Object.keys(speakAs).forEach((id) => assert.ok(ids.includes(id), id));
+Object.keys(speakAs).forEach((id) => assert.ok(allFlags.some((flag) => flag.id === id), id));
 
 for (const flag of flags) {
   const paletteColors = flag.palette.map((color) => color.hex);

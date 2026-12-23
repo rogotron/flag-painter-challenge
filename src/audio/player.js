@@ -1,4 +1,4 @@
-import { getDisplayText, getRecording, planSpeech } from './speechPlan.js';
+import { getDisplayText, getRecording, planSpeech, planText } from './speechPlan.js';
 
 const KID_SPEECH_RATE = 0.78;
 const RECORDING_START_TIMEOUT = 4000;
@@ -113,7 +113,7 @@ const unlockSpeech = () => {
 
 const speak = (request, attempt = 1, options = { avoid: new Set(), forcePhonetic: false }) => {
   const { countryId, field, onStatus } = request;
-  const displayText = getDisplayText(countryId, field);
+  const displayText = request.text || getDisplayText(countryId, field);
 
   if (!canUseSpeechSynthesis()) {
     onStatus(SPEECH_NOT_SUPPORTED_MESSAGE);
@@ -123,7 +123,9 @@ const speak = (request, attempt = 1, options = { avoid: new Set(), forcePhonetic
   const id = playbackId;
   const synth = window.speechSynthesis;
   const voices = refreshVoices().filter((voice) => !options.avoid.has(voice.voiceURI));
-  const plan = planSpeech(countryId, field, voices, options);
+  const plan = request.text
+    ? planText(request.text, voices)
+    : planSpeech(countryId, field, voices, options);
   let hasStarted = false;
 
   const describe = (part) => ({
@@ -277,4 +279,10 @@ export const pronounce = ({ countryId, field, onStatus = () => {}, voiceOnly = f
   }
 
   speak(request);
+};
+
+// Reads any English sentence aloud. Call it directly from a tap handler too.
+export const speakText = (text, onStatus = () => {}) => {
+  stopPronunciation();
+  speak({ text, countryId: 'none', field: 'text', onStatus });
 };

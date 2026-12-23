@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
-import { ArrowLeft, BookOpen, Check, Lightbulb, MapPin, MessageCircle, PawPrint, RotateCcw, Stamp, Volume2 } from 'lucide-react';
+import { ArrowLeft, Award, BookOpen, Check, Flag, Lightbulb, MapPin, MessageCircle, PawPrint, RotateCcw, Stamp } from 'lucide-react';
 import { allPaletteColors, flags } from './data/flags.js';
 import { animalFacts } from './data/animalFacts.js';
 import { countryFacts } from './data/countryFacts.js';
@@ -16,7 +16,14 @@ import ColorPalette from './components/ColorPalette.jsx';
 import FlagCanvas from './components/FlagCanvas.jsx';
 import CountrySelect from './components/CountrySelect.jsx';
 import WorldMapSelector from './components/WorldMapSelector.jsx';
+import SpeechButton from './components/SpeechButton.jsx';
+import PaintedFlag from './components/PaintedFlag.jsx';
+import FlagpoleScene from './flagpole/FlagpoleScene.jsx';
+import { prepareFanfare } from './flagpole/fanfare.js';
+import DesignerMode from './modes/DesignerMode.jsx';
 import RevealMode from './modes/RevealMode.jsx';
+import TwinFlagsMode from './modes/TwinFlagsMode.jsx';
+import { hasMasteredAllTwins, readTwinProgress } from './twins/twinGame.js';
 
 const emptyPaint = (flag) =>
   Object.fromEntries(flag.regions.map((region) => [region.id, '#ffffff']));
@@ -116,14 +123,6 @@ const createRandomSessionList = (startingFlag, sourceList) => {
   return [startingFlag, ...shuffleFlags(remainingFlags)];
 };
 
-function SpeechButton({ label, onSpeak }) {
-  return (
-    <button className="speech-button" type="button" onClick={onSpeak} aria-label={label} title={label}>
-      <Volume2 size={17} />
-    </button>
-  );
-}
-
 function PhraseFact({ heading, language, text, recording, onSpeak }) {
   return (
     <div>
@@ -173,7 +172,10 @@ function App() {
   const [sessionComplete, setSessionComplete] = useState(false);
   const [isAdvancing, setIsAdvancing] = useState(false);
   const [isPassportOpen, setIsPassportOpen] = useState(false);
+  const [lastPaintedFlag, setLastPaintedFlag] = useState(null);
+  const [raisedFlag, setRaisedFlag] = useState(null);
   const advanceTimeoutRef = useRef(null);
+  const advanceRef = useRef(null);
   const isAdvancingRef = useRef(false);
 
   const selectedFlag = useMemo(
@@ -365,7 +367,8 @@ function App() {
       isAdvancingRef.current = true;
       setIsAdvancing(true);
       setMessage('Correct! Moving to a random next flag...');
-      advanceTimeoutRef.current = window.setTimeout(() => {
+      setLastPaintedFlag(selectedFlag);
+      advanceRef.current = () => {
         const nextIndex = currentPlayIndex + 1;
         const nextFlag = playList[nextIndex];
 
@@ -381,7 +384,8 @@ function App() {
         isAdvancingRef.current = false;
         setIsAdvancing(false);
         setSessionComplete(true);
-      }, 1500);
+      };
+      advanceTimeoutRef.current = window.setTimeout(advanceRef.current, 1500);
       return;
     }
 
@@ -421,6 +425,40 @@ function App() {
   const speakField = (field) =>
     pronounce({ countryId: selectedFlag.id, field, onStatus: setSpeechMessage });
 
+  // Raising a flag pauses the game: the timer, and the move to the next flag.
+  const openFlagpole = (flag) => {
+    prepareFanfare();
+    stopPronunciation();
+    window.clearTimeout(advanceTimeoutRef.current);
+    setTimerRunning(false);
+    setRaisedFlag(flag);
+  };
+
+  const closeFlagpole = () => {
+    setRaisedFlag(null);
+    if (!selectedFlag) return;
+    setTimerRunning(true);
+    if (isAdvancingRef.current) advanceRef.current();
+  };
+
+  const flagpole = raisedFlag ? (
+    <FlagpoleScene
+      title={raisedFlag.name}
+      onSpeak={() => pronounce({ countryId: raisedFlag.id, field: 'name' })}
+      onClose={closeFlagpole}
+    >
+      <PaintedFlag flag={raisedFlag} />
+    </FlagpoleScene>
+  ) : null;
+
+  if (gameMode === 'designer') {
+    return <DesignerMode onExit={() => setGameMode('paint')} />;
+  }
+
+  if (gameMode === 'twins') {
+    return <TwinFlagsMode onExit={() => setGameMode('paint')} />;
+  }
+
   if (gameMode === 'reveal') {
     return <RevealMode flags={flags} onExit={() => setGameMode('paint')} />;
   }
@@ -456,7 +494,23 @@ function App() {
               Back to Country Select
             </button>
           </div>
+          <h2 className="raise-heading">Raise a flag you painted</h2>
+          <div className="raise-grid">
+            {flags
+              .filter((flag) => sessionCompletedFlags[flag.id])
+              .map((flag) => (
+                <button
+                  className="action-button"
+                  key={flag.id}
+                  type="button"
+                  onClick={() => openFlagpole(flag)}
+                >
+                  <Flag size={20} /> Raise {flag.name}!
+                </button>
+              ))}
+          </div>
         </section>
+        {flagpole}
       </main>
     );
   }
@@ -486,6 +540,21 @@ function App() {
               onClick={() => setGameMode('reveal')}
             >
               Flag Reveal
+            </button>
+            <button
+              type="button"
+              onClick={() => setGameMode('designer')}
+            >
+              Flag Designer
+            </button>
+            <button
+              type="button"
+              onClick={() => setGameMode('twins')}
+            >
+              Twin Flags
+              {hasMasteredAllTwins(readTwinProgress()) ? (
+                <Award className="mastered-badge" size={22} aria-label="All pairs mastered" />
+              ) : null}
             </button>
           </div>
           <div className="selection-tabs" aria-label="Choose selection mode">
@@ -589,6 +658,15 @@ function App() {
             ) : (
               <p className="passport-empty">Complete a flag to earn your first passport stamp.</p>
             )}
+            {lastPaintedFlag ? (
+              <button
+                className="action-button raise-last"
+                type="button"
+                onClick={() => openFlagpole(lastPaintedFlag)}
+              >
+                <Flag size={20} /> Raise {lastPaintedFlag.name}!
+              </button>
+            ) : null}
           </section>
         ) : null}
 
@@ -673,6 +751,7 @@ function App() {
           </aside>
         </div>
       </section>
+      {flagpole}
     </main>
   );
 }

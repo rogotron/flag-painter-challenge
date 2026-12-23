@@ -890,3 +890,26 @@ h2 {
     font-size: 0.72rem;
   }
 }
+
+.mastered-badge {
+  margin-left: 8px;
+  padding: 2px;
+  border: 2px solid #111111;
+  border-radius: 999px;
+  background: #8ff0a4;
+  vertical-align: middle;
+}
+
+.raise-last {
+  margin-top: 14px;
+}
+
+.raise-heading {
+  margin: 28px 0 14px;
+}
+
+.raise-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}

@@ -24,6 +24,14 @@ npm run build
 - `src/components/CountrySelect.jsx` renders country cards and difficulty filters.
 - `src/styles.css` contains the responsive game styling.
 
+## Game Modes
+
+- **Flag Painter** and **Flag Reveal** use the flags in `src/data/flags.js`.
+- **Flag Designer** (`src/modes/DesignerMode.jsx`, `src/designer/`): `templates.js` holds the layouts, `symbols.js` the shapes and their facts, `designModel.js` the editing rules, snapping and undo. Designs are plain JSON in localStorage.
+- **Twin Flags** (`src/modes/TwinFlagsMode.jsx`, `src/twins/`): pairs and their notes are in `src/data/twinFlags.js`.
+- **Flagpole** (`src/flagpole/`): full-screen scene that raises any flag given to it as one inline SVG.
+- `src/data/libraryFlags.js` holds flags that are built like the others but are not in the painting list yet. To make one paintable, move it into `flags.js` and add its country facts.
+
 ## Pronunciation
 
 - `src/audio/player.js` plays a human recording when there is one and falls back to the computer voice.

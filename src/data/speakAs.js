@@ -38,6 +38,11 @@ const arabicSalam = { hello: say('سلام', 'sah-lahm'), goodbye: maAsSalama };
 const inLanguage = (lang, phrase) => ({ ...phrase, lang });
 
 export const speakAs = {
+  // Flags that only appear in Twin Flags
+  'ivory-coast': { name: 'Coat dee-vwahr' },
+  haiti: { name: 'Hay-tee' },
+  liechtenstein: { name: 'Lick-ten-stine' },
+
   france: french,
   germany: { hello: hallo, goodbye: tschuess },
   italy: { hello: say('Ciao', 'chow'), goodbye: say('Ciao', 'chow') },
