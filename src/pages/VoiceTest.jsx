@@ -43,7 +43,7 @@ function FieldRow({ countryId, field, voices, status, onPlay }) {
       <td className="voice-actions">
         {recording ? (
           <button type="button" onClick={() => onPlay(countryId, field, false)}>
-            ▶ Recording
+            ▶ {recording.isGameVoice ? 'Puck (game voice)' : 'Recording'}
           </button>
         ) : null}
         <button type="button" onClick={() => onPlay(countryId, field, true)}>
@@ -88,8 +88,8 @@ function VoiceTest() {
     <main className="voice-test">
       <h1>Voice test</h1>
       <p>
-        For parents. "Recording" plays what the game plays first. "Voice" plays the computer voice
-        used when there is no recording or it fails. Highlighted rows have no matching voice on this
+        For parents. "Puck" and "Recording" play what the game plays first. "Voice" plays the device's own
+        voice, used when there is no clip or it fails. Highlighted rows have no matching voice on this
         device.
       </p>
       {canUseSpeechSynthesis() ? null : <p role="alert">{SPEECH_NOT_SUPPORTED_MESSAGE}</p>}

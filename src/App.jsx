@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { ArrowLeft, Award, BookOpen, Check, Flag, Lightbulb, MapPin, MessageCircle, PawPrint, RotateCcw, Stamp } from 'lucide-react';
 import { allPaletteColors, flags } from './data/flags.js';
@@ -15,7 +15,6 @@ import {
 import ColorPalette from './components/ColorPalette.jsx';
 import FlagCanvas from './components/FlagCanvas.jsx';
 import CountrySelect from './components/CountrySelect.jsx';
-import WorldMapSelector from './components/WorldMapSelector.jsx';
 import SpeechButton from './components/SpeechButton.jsx';
 import PaintedFlag from './components/PaintedFlag.jsx';
 import FlagpoleScene from './flagpole/FlagpoleScene.jsx';
@@ -24,6 +23,9 @@ import DesignerMode from './modes/DesignerMode.jsx';
 import RevealMode from './modes/RevealMode.jsx';
 import TwinFlagsMode from './modes/TwinFlagsMode.jsx';
 import { hasMasteredAllTwins, readTwinProgress } from './twins/twinGame.js';
+
+// The map outlines are large, so they load only when the map is opened.
+const WorldMapSelector = lazy(() => import('./components/WorldMapSelector.jsx'));
 
 const emptyPaint = (flag) =>
   Object.fromEntries(flag.regions.map((region) => [region.id, '#ffffff']));
@@ -581,7 +583,9 @@ function App() {
               onChoose={chooseCountry}
             />
           ) : (
-            <WorldMapSelector flags={flags} onChoose={(flag) => chooseCountry(flag, flags)} />
+            <Suspense fallback={<p>Loading the map…</p>}>
+              <WorldMapSelector flags={flags} onChoose={(flag) => chooseCountry(flag, flags)} />
+            </Suspense>
           )}
         </section>
       </main>

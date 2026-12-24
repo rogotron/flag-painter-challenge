@@ -5,6 +5,8 @@
 // 3. Put SVG-specific values inside attrs so the renderer can stay reusable.
 // 4. Simplify detailed emblems into clean, tappable placeholder regions for young players.
 
+import { DRAGON_BODY_PATH, DRAGON_HEAD_PATH, DRAGON_LEGS_PATH } from './emblemPaths.js';
+
 export const COLORS = {
   black: '#111111',
   blue: '#1f5fbf',
@@ -19,19 +21,34 @@ export const COLORS = {
   argentinaBlue: '#75aadb',
   australiaNavy: '#012169',
   bahamasAqua: '#00abc9',
+  barbadosBlue: '#1f367c',
+  barbadosGold: '#f3b100',
+  bhutanOrange: '#ff671f',
+  bhutanYellow: '#ffcd00',
+  botswanaBlue: '#6da9d2',
   brazilBlue: '#254aa5',
   brown: '#8b5a2b',
   cyprusCopper: '#d57800',
   darkGreen: '#0b6e3f',
   ethiopiaBlue: '#0f47af',
   green: '#168a4a',
+  grenadaGreen: '#007a5e',
+  grenadaRed: '#ce1126',
+  grenadaYellow: '#fcd116',
+  kuwaitGreen: '#007a3d',
+  kuwaitRed: '#ce1126',
   latviaRed: '#9e1b32',
+  lesothoBlue: '#001489',
+  lesothoGreen: '#009a44',
   orange: '#f28c28',
   pureBlack: '#000000',
   red: '#d62828',
   saoTomeGreen: '#12ad2b',
   saoTomeRed: '#d21034',
   saoTomeYellow: '#ffce00',
+  stVincentBlue: '#002674',
+  stVincentGold: '#fcd022',
+  stVincentGreen: '#007c2e',
   surinameGreen: '#377e3f',
   surinameRed: '#b40a2d',
   saffron: '#ff9933',
@@ -151,7 +168,7 @@ export const flags = [
     id: 'france',
     name: 'France',
     difficulty: 'easy',
-    mapPosition: { x: 49, y: 36 },
+    mapPosition: { x: 47.65, y: 34.34, region: 'europe' },
     palette: [color('blue'), color('white'), color('red')],
     previewColors: [COLORS.blue, COLORS.white, COLORS.red],
     regions: [
@@ -165,7 +182,7 @@ export const flags = [
     id: 'germany',
     name: 'Germany',
     difficulty: 'easy',
-    mapPosition: { x: 51, y: 34 },
+    mapPosition: { x: 49.63, y: 31.4, region: 'europe' },
     palette: [color('black'), color('red'), color('yellow'), color('white')],
     previewColors: [COLORS.black, COLORS.red, COLORS.yellow],
     regions: [
@@ -179,7 +196,7 @@ export const flags = [
     id: 'italy',
     name: 'Italy',
     difficulty: 'easy',
-    mapPosition: { x: 52, y: 39 },
+    mapPosition: { x: 50.02, y: 35.64, region: 'europe' },
     palette: [color('green'), color('white'), color('red')],
     previewColors: [COLORS.green, COLORS.white, COLORS.red],
     regions: [
@@ -193,7 +210,7 @@ export const flags = [
     id: 'japan',
     name: 'Japan',
     difficulty: 'easy',
-    mapPosition: { x: 84, y: 40 },
+    mapPosition: { x: 85.4, y: 41.08, region: 'asia' },
     palette: [color('white'), color('red')],
     previewColors: [COLORS.white, COLORS.red],
     regions: [
@@ -206,7 +223,7 @@ export const flags = [
     id: 'bangladesh',
     name: 'Bangladesh',
     difficulty: 'easy',
-    mapPosition: { x: 72, y: 48 },
+    mapPosition: { x: 71.86, y: 48.07, region: 'asia' },
     palette: [color('green'), color('red'), color('white')],
     previewColors: [COLORS.green, COLORS.red],
     regions: [
@@ -219,7 +236,7 @@ export const flags = [
     id: 'ukraine',
     name: 'Ukraine',
     difficulty: 'easy',
-    mapPosition: { x: 56, y: 34 },
+    mapPosition: { x: 55.87, y: 32.27, region: 'europe' },
     palette: [color('blue'), color('yellow'), color('white')],
     previewColors: [COLORS.blue, COLORS.yellow],
     regions: [
@@ -232,7 +249,7 @@ export const flags = [
     id: 'poland',
     name: 'Poland',
     difficulty: 'easy',
-    mapPosition: { x: 53, y: 33 },
+    mapPosition: { x: 52.36, y: 30.67, region: 'europe' },
     palette: [color('white'), color('red')],
     previewColors: [COLORS.white, COLORS.red],
     regions: [
@@ -245,7 +262,7 @@ export const flags = [
     id: 'nigeria',
     name: 'Nigeria',
     difficulty: 'easy',
-    mapPosition: { x: 49, y: 57 },
+    mapPosition: { x: 49.03, y: 56.21, region: 'africa' },
     palette: [color('green'), color('white')],
     previewColors: [COLORS.green, COLORS.white, COLORS.green],
     regions: [
@@ -259,7 +276,7 @@ export const flags = [
     id: 'ghana',
     name: 'Ghana',
     difficulty: 'medium',
-    mapPosition: { x: 46, y: 58 },
+    mapPosition: { x: 46.66, y: 57.13, region: 'africa' },
     palette: [color('red'), color('yellow'), color('green'), color('black'), color('white')],
     previewColors: [COLORS.red, COLORS.yellow, COLORS.green],
     regions: [
@@ -274,7 +291,7 @@ export const flags = [
     id: 'mexico',
     name: 'Mexico',
     difficulty: 'medium',
-    mapPosition: { x: 21, y: 48 },
+    mapPosition: { x: 18.53, y: 48.24, region: 'north-america' },
     palette: [color('green'), color('white'), color('red'), color('brown'), color('yellow'), color('black')],
     previewColors: [COLORS.green, COLORS.white, COLORS.red],
     regions: [
@@ -291,7 +308,7 @@ export const flags = [
     id: 'south-africa',
     name: 'South Africa',
     difficulty: 'hard',
-    mapPosition: { x: 53, y: 79 },
+    mapPosition: { x: 53.52, y: 77.61, region: 'africa' },
     palette: [color('green'), color('yellow'), color('black'), color('white'), color('red'), color('blue')],
     previewColors: [COLORS.red, COLORS.green, COLORS.blue],
     regions: [
@@ -309,7 +326,7 @@ export const flags = [
     id: 'brazil',
     name: 'Brazil',
     difficulty: 'medium',
-    mapPosition: { x: 35, y: 67 },
+    mapPosition: { x: 33.18, y: 67.76, region: 'south-america' },
     palette: [color('green'), color('yellow'), { name: 'Brazil Blue', hex: COLORS.brazilBlue }, color('white')],
     previewColors: [COLORS.green, COLORS.yellow, COLORS.brazilBlue],
     regions: [
@@ -324,7 +341,7 @@ export const flags = [
     id: 'united-states',
     name: 'United States',
     difficulty: 'hard',
-    mapPosition: { x: 20, y: 38 },
+    mapPosition: { x: 19.72, y: 39, region: 'north-america' },
     palette: [color('red'), color('white'), color('blue')],
     previewColors: [COLORS.red, COLORS.white, COLORS.blue],
     regions: [
@@ -348,7 +365,7 @@ export const flags = [
     id: 'kenya',
     name: 'Kenya',
     difficulty: 'medium',
-    mapPosition: { x: 55, y: 62 },
+    mapPosition: { x: 57.47, y: 60.97, region: 'africa' },
     palette: [color('black'), color('white'), color('red'), color('green')],
     previewColors: [COLORS.black, COLORS.red, COLORS.green],
     regions: [
@@ -369,7 +386,7 @@ export const flags = [
     id: 'spain',
     name: 'Spain',
     difficulty: 'medium',
-    mapPosition: { x: 47, y: 40 },
+    mapPosition: { x: 45.98, y: 38.63, region: 'europe' },
     palette: [color('red'), color('yellow'), color('orange'), color('white'), color('blue')],
     previewColors: [COLORS.red, COLORS.yellow, COLORS.red],
     regions: [
@@ -386,7 +403,7 @@ export const flags = [
     id: 'canada',
     name: 'Canada',
     difficulty: 'medium',
-    mapPosition: { x: 19, y: 28 },
+    mapPosition: { x: 17.5, y: 26.2, region: 'north-america' },
     palette: [color('red'), color('white')],
     previewColors: [COLORS.red, COLORS.white, COLORS.red],
     regions: [
@@ -401,7 +418,7 @@ export const flags = [
     id: 'argentina',
     name: 'Argentina',
     difficulty: 'medium',
-    mapPosition: { x: 32, y: 80 },
+    mapPosition: { x: 29.12, y: 79.85, region: 'south-america' },
     palette: [{ name: 'Argentina Blue', hex: COLORS.argentinaBlue }, color('white'), color('yellow')],
     previewColors: [COLORS.argentinaBlue, COLORS.white, COLORS.argentinaBlue],
     regions: [
@@ -417,7 +434,7 @@ export const flags = [
     id: 'india',
     name: 'India',
     difficulty: 'medium',
-    mapPosition: { x: 69, y: 50 },
+    mapPosition: { x: 68.99, y: 48.94, region: 'asia' },
     palette: [{ name: 'Saffron', hex: COLORS.saffron }, color('white'), color('green'), color('blue')],
     previewColors: [COLORS.saffron, COLORS.white, COLORS.green],
     regions: [
@@ -433,7 +450,7 @@ export const flags = [
     id: 'greece',
     name: 'Greece',
     difficulty: 'medium',
-    mapPosition: { x: 54, y: 42 },
+    mapPosition: { x: 52.98, y: 39.01, region: 'europe' },
     palette: [color('blue'), color('white')],
     previewColors: [COLORS.blue, COLORS.white, COLORS.blue],
     regions: [
@@ -458,7 +475,7 @@ export const flags = [
     id: 'sweden',
     name: 'Sweden',
     difficulty: 'easy',
-    mapPosition: { x: 52, y: 25 },
+    mapPosition: { x: 52.23, y: 19.72, region: 'europe' },
     palette: [{ name: 'Sweden Blue', hex: COLORS.swedenBlue }, color('yellow')],
     previewColors: [COLORS.swedenBlue, COLORS.yellow, COLORS.swedenBlue],
     regions: [
@@ -472,7 +489,7 @@ export const flags = [
     id: 'switzerland',
     name: 'Switzerland',
     difficulty: 'easy',
-    mapPosition: { x: 50, y: 37 },
+    mapPosition: { x: 49.02, y: 34.32, region: 'europe' },
     palette: [color('red'), color('white')],
     previewColors: [COLORS.red, COLORS.white, COLORS.red],
     regions: [
@@ -486,7 +503,7 @@ export const flags = [
     id: 'turkey',
     name: 'Turkey',
     difficulty: 'medium',
-    mapPosition: { x: 57, y: 42 },
+    mapPosition: { x: 56.53, y: 39.1, region: 'asia' },
     palette: [color('red'), color('white')],
     previewColors: [COLORS.red, COLORS.white],
     regions: [
@@ -501,7 +518,7 @@ export const flags = [
     id: 'croatia',
     name: 'Croatia',
     difficulty: 'medium',
-    mapPosition: { x: 53, y: 39 },
+    mapPosition: { x: 51.39, y: 35.07, region: 'europe' },
     palette: [color('red'), color('white'), color('blue')],
     previewColors: [COLORS.red, COLORS.white, COLORS.blue],
     regions: [
@@ -517,7 +534,7 @@ export const flags = [
     id: 'hungary',
     name: 'Hungary',
     difficulty: 'easy',
-    mapPosition: { x: 53, y: 37 },
+    mapPosition: { x: 52.35, y: 34.07, region: 'europe' },
     palette: [color('red'), color('white'), color('green')],
     previewColors: [COLORS.red, COLORS.white, COLORS.green],
     regions: [
@@ -531,7 +548,7 @@ export const flags = [
     id: 'latvia',
     name: 'Latvia',
     difficulty: 'easy',
-    mapPosition: { x: 55, y: 30 },
+    mapPosition: { x: 54.02, y: 26.92, region: 'europe' },
     palette: [{ name: 'Dark Red', hex: COLORS.latviaRed }, color('white')],
     previewColors: [COLORS.latviaRed, COLORS.white, COLORS.latviaRed],
     regions: [
@@ -545,7 +562,7 @@ export const flags = [
     id: 'lithuania',
     name: 'Lithuania',
     difficulty: 'easy',
-    mapPosition: { x: 55, y: 32 },
+    mapPosition: { x: 53.64, y: 28.4, region: 'europe' },
     palette: [color('yellow'), color('green'), color('red')],
     previewColors: [COLORS.yellow, COLORS.green, COLORS.red],
     regions: [
@@ -559,7 +576,7 @@ export const flags = [
     id: 'denmark',
     name: 'Denmark',
     difficulty: 'easy',
-    mapPosition: { x: 51, y: 30 },
+    mapPosition: { x: 49.45, y: 27.76, region: 'europe' },
     palette: [color('red'), color('white')],
     previewColors: [COLORS.red, COLORS.white, COLORS.red],
     regions: [
@@ -573,7 +590,7 @@ export const flags = [
     id: 'greenland',
     name: 'Greenland',
     difficulty: 'medium',
-    mapPosition: { x: 36, y: 12 },
+    mapPosition: { x: 36.02, y: 11.6, region: 'north-america' },
     palette: [color('white'), color('red')],
     previewColors: [COLORS.white, COLORS.red],
     regions: [
@@ -588,7 +605,7 @@ export const flags = [
     id: 'north-korea',
     name: 'North Korea',
     difficulty: 'medium',
-    mapPosition: { x: 79, y: 38 },
+    mapPosition: { x: 82.07, y: 38.76, region: 'asia' },
     palette: [color('blue'), color('white'), color('red')],
     previewColors: [COLORS.blue, COLORS.red, COLORS.blue],
     regions: [
@@ -606,7 +623,7 @@ export const flags = [
     id: 'australia',
     name: 'Australia',
     difficulty: 'hard',
-    mapPosition: { x: 87, y: 79 },
+    mapPosition: { x: 84.18, y: 74.4, region: 'oceania' },
     palette: [{ name: 'Navy', hex: COLORS.australiaNavy }, color('white'), color('red')],
     previewColors: [COLORS.australiaNavy, COLORS.white, COLORS.red],
     regions: [
@@ -628,7 +645,7 @@ export const flags = [
     id: 'russia',
     name: 'Russia',
     difficulty: 'easy',
-    mapPosition: { x: 66, y: 25 },
+    mapPosition: { x: 58.61, y: 26.97, region: 'europe' },
     palette: [color('white'), color('blue'), color('red')],
     previewColors: [COLORS.white, COLORS.blue, COLORS.red],
     regions: [
@@ -642,7 +659,7 @@ export const flags = [
     id: 'ethiopia',
     name: 'Ethiopia',
     difficulty: 'medium',
-    mapPosition: { x: 57, y: 60 },
+    mapPosition: { x: 57.8, y: 56.96, region: 'africa' },
     palette: [color('green'), color('yellow'), color('red'), { name: 'Blue', hex: COLORS.ethiopiaBlue }],
     previewColors: [COLORS.green, COLORS.yellow, COLORS.red],
     regions: [
@@ -658,7 +675,7 @@ export const flags = [
     id: 'suriname',
     name: 'Suriname',
     difficulty: 'medium',
-    mapPosition: { x: 32, y: 62 },
+    mapPosition: { x: 31.41, y: 59.05, region: 'south-america' },
     palette: [{ name: 'Green', hex: COLORS.surinameGreen }, color('white'), { name: 'Red', hex: COLORS.surinameRed }, color('yellow')],
     previewColors: [COLORS.surinameGreen, COLORS.white, COLORS.surinameRed],
     regions: [
@@ -675,7 +692,7 @@ export const flags = [
     id: 'bahamas',
     name: 'Bahamas',
     difficulty: 'medium',
-    mapPosition: { x: 26, y: 43 },
+    mapPosition: { x: 25.51, y: 46.83, region: 'caribbean' },
     palette: [{ name: 'Aqua', hex: COLORS.bahamasAqua }, color('yellow'), color('black')],
     previewColors: [COLORS.bahamasAqua, COLORS.yellow, COLORS.bahamasAqua],
     regions: [
@@ -690,7 +707,7 @@ export const flags = [
     id: 'jamaica',
     name: 'Jamaica',
     difficulty: 'hard',
-    mapPosition: { x: 28, y: 52 },
+    mapPosition: { x: 25.47, y: 51.47, region: 'caribbean' },
     palette: [color('green'), color('yellow'), color('black')],
     previewColors: [COLORS.green, COLORS.yellow, COLORS.black],
     regions: [
@@ -707,7 +724,7 @@ export const flags = [
     id: 'ireland',
     name: 'Ireland',
     difficulty: 'easy',
-    mapPosition: { x: 46, y: 32 },
+    mapPosition: { x: 44.78, y: 29.89, region: 'europe' },
     palette: [color('green'), color('white'), color('orange')],
     previewColors: [COLORS.green, COLORS.white, COLORS.orange],
     regions: [
@@ -721,7 +738,7 @@ export const flags = [
     id: 'netherlands',
     name: 'Netherlands',
     difficulty: 'easy',
-    mapPosition: { x: 49, y: 33 },
+    mapPosition: { x: 48.5, y: 30.36, region: 'europe' },
     palette: [color('red'), color('white'), color('blue')],
     previewColors: [COLORS.red, COLORS.white, COLORS.blue],
     regions: [
@@ -735,7 +752,7 @@ export const flags = [
     id: 'belgium',
     name: 'Belgium',
     difficulty: 'easy',
-    mapPosition: { x: 49, y: 35 },
+    mapPosition: { x: 48.28, y: 31.53, region: 'europe' },
     palette: [color('black'), color('yellow'), color('red')],
     previewColors: [COLORS.black, COLORS.yellow, COLORS.red],
     regions: [
@@ -749,7 +766,7 @@ export const flags = [
     id: 'austria',
     name: 'Austria',
     difficulty: 'easy',
-    mapPosition: { x: 52, y: 37 },
+    mapPosition: { x: 50.87, y: 33.78, region: 'europe' },
     palette: [color('red'), color('white')],
     previewColors: [COLORS.red, COLORS.white, COLORS.red],
     regions: [
@@ -763,7 +780,7 @@ export const flags = [
     id: 'romania',
     name: 'Romania',
     difficulty: 'easy',
-    mapPosition: { x: 55, y: 38 },
+    mapPosition: { x: 53.88, y: 34.98, region: 'europe' },
     palette: [color('blue'), color('yellow'), color('red')],
     previewColors: [COLORS.blue, COLORS.yellow, COLORS.red],
     regions: [
@@ -777,7 +794,7 @@ export const flags = [
     id: 'indonesia',
     name: 'Indonesia',
     difficulty: 'easy',
-    mapPosition: { x: 76, y: 65 },
+    mapPosition: { x: 76.67, y: 64.9, region: 'asia' },
     palette: [color('red'), color('white')],
     previewColors: [COLORS.red, COLORS.white],
     regions: [
@@ -790,7 +807,7 @@ export const flags = [
     id: 'vietnam',
     name: 'Vietnam',
     difficulty: 'easy',
-    mapPosition: { x: 76, y: 55 },
+    mapPosition: { x: 76.22, y: 49.48, region: 'asia' },
     palette: [color('red'), color('yellow')],
     previewColors: [COLORS.red, COLORS.yellow],
     regions: [
@@ -803,7 +820,7 @@ export const flags = [
     id: 'finland',
     name: 'Finland',
     difficulty: 'medium',
-    mapPosition: { x: 55, y: 23 },
+    mapPosition: { x: 54.52, y: 21.97, region: 'europe' },
     palette: [color('white'), color('blue')],
     previewColors: [COLORS.white, COLORS.blue, COLORS.white],
     regions: [
@@ -817,7 +834,7 @@ export const flags = [
     id: 'norway',
     name: 'Norway',
     difficulty: 'medium',
-    mapPosition: { x: 50, y: 23 },
+    mapPosition: { x: 49.58, y: 23.42, region: 'europe' },
     palette: [color('red'), color('white'), color('blue')],
     previewColors: [COLORS.red, COLORS.white, COLORS.blue],
     regions: [
@@ -833,7 +850,7 @@ export const flags = [
     id: 'czechia',
     name: 'Czechia',
     difficulty: 'medium',
-    mapPosition: { x: 52, y: 36 },
+    mapPosition: { x: 51.22, y: 32.16, region: 'europe' },
     palette: [color('white'), color('red'), color('blue')],
     previewColors: [COLORS.white, COLORS.red, COLORS.blue],
     regions: [
@@ -847,7 +864,7 @@ export const flags = [
     id: 'portugal',
     name: 'Portugal',
     difficulty: 'medium',
-    mapPosition: { x: 46, y: 41 },
+    mapPosition: { x: 44.65, y: 38.94, region: 'europe' },
     palette: [color('green'), color('red'), color('yellow'), color('blue'), color('white')],
     previewColors: [COLORS.green, COLORS.red, COLORS.yellow],
     regions: [
@@ -863,7 +880,7 @@ export const flags = [
     id: 'morocco',
     name: 'Morocco',
     difficulty: 'medium',
-    mapPosition: { x: 47, y: 45 },
+    mapPosition: { x: 44.95, y: 43.78, region: 'africa' },
     palette: [color('red'), color('green')],
     previewColors: [COLORS.red, COLORS.green],
     regions: [
@@ -876,7 +893,7 @@ export const flags = [
     id: 'egypt',
     name: 'Egypt',
     difficulty: 'medium',
-    mapPosition: { x: 55, y: 49 },
+    mapPosition: { x: 55.12, y: 46.95, region: 'africa' },
     palette: [color('red'), color('white'), color('black'), color('yellow')],
     previewColors: [COLORS.red, COLORS.white, COLORS.black],
     regions: [
@@ -891,7 +908,7 @@ export const flags = [
     id: 'south-korea',
     name: 'South Korea',
     difficulty: 'medium',
-    mapPosition: { x: 80, y: 39 },
+    mapPosition: { x: 82.54, y: 40.93, region: 'asia' },
     palette: [color('white'), color('red'), color('blue'), color('black')],
     previewColors: [COLORS.white, COLORS.red, COLORS.blue],
     regions: [
@@ -906,7 +923,7 @@ export const flags = [
     id: 'thailand',
     name: 'Thailand',
     difficulty: 'medium',
-    mapPosition: { x: 75, y: 57 },
+    mapPosition: { x: 75.02, y: 52.94, region: 'asia' },
     palette: [color('red'), color('white'), color('blue')],
     previewColors: [COLORS.red, COLORS.white, COLORS.blue],
     regions: [
@@ -922,7 +939,7 @@ export const flags = [
     id: 'philippines',
     name: 'Philippines',
     difficulty: 'hard',
-    mapPosition: { x: 80, y: 57 },
+    mapPosition: { x: 80.96, y: 55.26, region: 'asia' },
     palette: [color('blue'), color('red'), color('white'), color('yellow')],
     previewColors: [COLORS.blue, COLORS.red, COLORS.white],
     regions: [
@@ -938,7 +955,7 @@ export const flags = [
     id: 'united-kingdom',
     name: 'United Kingdom',
     difficulty: 'hard',
-    mapPosition: { x: 47, y: 32 },
+    mapPosition: { x: 45.78, y: 27.13, region: 'europe' },
     palette: [{ name: 'Navy', hex: COLORS.australiaNavy }, color('white'), color('red')],
     previewColors: [COLORS.australiaNavy, COLORS.white, COLORS.red],
     regions: [
@@ -958,7 +975,7 @@ export const flags = [
     id: 'new-zealand',
     name: 'New Zealand',
     difficulty: 'hard',
-    mapPosition: { x: 93, y: 86 },
+    mapPosition: { x: 94.86, y: 85.43, region: 'oceania' },
     palette: [{ name: 'Navy', hex: COLORS.australiaNavy }, color('white'), color('red')],
     previewColors: [COLORS.australiaNavy, COLORS.red, COLORS.white],
     regions: [
@@ -980,7 +997,7 @@ export const flags = [
     id: 'china',
     name: 'China',
     difficulty: 'medium',
-    mapPosition: { x: 77, y: 40 },
+    mapPosition: { x: 76.48, y: 43.27, region: 'asia' },
     palette: [color('red'), color('yellow')],
     previewColors: [COLORS.red, COLORS.yellow],
     regions: [
@@ -994,7 +1011,7 @@ export const flags = [
     id: 'colombia',
     name: 'Colombia',
     difficulty: 'easy',
-    mapPosition: { x: 30, y: 60 },
+    mapPosition: { x: 26.62, y: 59.46, region: 'south-america' },
     palette: [color('yellow'), color('blue'), color('red')],
     previewColors: [COLORS.yellow, COLORS.blue, COLORS.red],
     regions: [
@@ -1008,7 +1025,7 @@ export const flags = [
     id: 'peru',
     name: 'Peru',
     difficulty: 'easy',
-    mapPosition: { x: 29, y: 69 },
+    mapPosition: { x: 26.69, y: 68.23, region: 'south-america' },
     palette: [color('red'), color('white')],
     previewColors: [COLORS.red, COLORS.white, COLORS.red],
     regions: [
@@ -1022,7 +1039,7 @@ export const flags = [
     id: 'costa-rica',
     name: 'Costa Rica',
     difficulty: 'easy',
-    mapPosition: { x: 22, y: 56 },
+    mapPosition: { x: 23.59, y: 55.87, region: 'caribbean' },
     palette: [color('blue'), color('white'), color('red')],
     previewColors: [COLORS.blue, COLORS.white, COLORS.red],
     regions: [
@@ -1038,7 +1055,7 @@ export const flags = [
     id: 'united-arab-emirates',
     name: 'United Arab Emirates',
     difficulty: 'easy',
-    mapPosition: { x: 63, y: 50 },
+    mapPosition: { x: 62.1, y: 48.5, region: 'asia' },
     palette: [color('red'), color('green'), color('white'), color('black')],
     previewColors: [COLORS.green, COLORS.white, COLORS.black],
     regions: [
@@ -1053,7 +1070,7 @@ export const flags = [
     id: 'iceland',
     name: 'Iceland',
     difficulty: 'medium',
-    mapPosition: { x: 42, y: 22 },
+    mapPosition: { x: 41.76, y: 20.66, region: 'europe' },
     palette: [color('blue'), color('white'), color('red')],
     previewColors: [COLORS.blue, COLORS.white, COLORS.red],
     regions: [
@@ -1069,7 +1086,7 @@ export const flags = [
     id: 'chile',
     name: 'Chile',
     difficulty: 'medium',
-    mapPosition: { x: 29, y: 80 },
+    mapPosition: { x: 27.22, y: 79.85, region: 'south-america' },
     palette: [color('blue'), color('white'), color('red')],
     previewColors: [COLORS.blue, COLORS.white, COLORS.red],
     regions: [
@@ -1084,7 +1101,7 @@ export const flags = [
     id: 'cuba',
     name: 'Cuba',
     difficulty: 'medium',
-    mapPosition: { x: 25, y: 48 },
+    mapPosition: { x: 25.28, y: 49.69, region: 'caribbean' },
     palette: [color('blue'), color('white'), color('red')],
     previewColors: [COLORS.blue, COLORS.white, COLORS.red],
     regions: [
@@ -1102,7 +1119,7 @@ export const flags = [
     id: 'israel',
     name: 'Israel',
     difficulty: 'medium',
-    mapPosition: { x: 57, y: 48 },
+    mapPosition: { x: 56.62, y: 44.21, region: 'asia' },
     palette: [color('white'), color('blue')],
     previewColors: [COLORS.white, COLORS.blue, COLORS.white],
     regions: [
@@ -1117,7 +1134,7 @@ export const flags = [
     id: 'pakistan',
     name: 'Pakistan',
     difficulty: 'medium',
-    mapPosition: { x: 66, y: 47 },
+    mapPosition: { x: 65.98, y: 45.14, region: 'asia' },
     palette: [color('green'), color('white')],
     previewColors: [COLORS.green, COLORS.white],
     regions: [
@@ -1133,7 +1150,7 @@ export const flags = [
     id: 'singapore',
     name: 'Singapore',
     difficulty: 'medium',
-    mapPosition: { x: 76, y: 63 },
+    mapPosition: { x: 75.78, y: 60.53, region: 'asia' },
     palette: [color('red'), color('white')],
     previewColors: [COLORS.red, COLORS.white],
     regions: [
@@ -1149,7 +1166,7 @@ export const flags = [
     id: 'venezuela',
     name: 'Venezuela',
     difficulty: 'medium',
-    mapPosition: { x: 33, y: 59 },
+    mapPosition: { x: 29, y: 57.42, region: 'south-america' },
     palette: [color('yellow'), color('blue'), color('red'), color('white')],
     previewColors: [COLORS.yellow, COLORS.blue, COLORS.red],
     regions: [
@@ -1164,7 +1181,7 @@ export const flags = [
     id: 'mongolia',
     name: 'Mongolia',
     difficulty: 'hard',
-    mapPosition: { x: 74, y: 35 },
+    mapPosition: { x: 75.88, y: 34.8, region: 'asia' },
     palette: [color('red'), color('blue'), color('yellow')],
     previewColors: [COLORS.red, COLORS.blue, COLORS.red],
     regions: [
@@ -1182,7 +1199,7 @@ export const flags = [
     id: 'england',
     name: 'England',
     difficulty: 'easy',
-    mapPosition: { x: 48, y: 33 },
+    mapPosition: { x: 46.58, y: 30.38, region: 'europe' },
     palette: [color('white'), color('red')],
     previewColors: [COLORS.white, COLORS.red, COLORS.white],
     regions: [
@@ -1196,7 +1213,7 @@ export const flags = [
     id: 'bolivia',
     name: 'Bolivia',
     difficulty: 'easy',
-    mapPosition: { x: 32, y: 73 },
+    mapPosition: { x: 29, y: 70.25, region: 'south-america' },
     palette: [color('red'), color('yellow'), color('green')],
     previewColors: [COLORS.red, COLORS.yellow, COLORS.green],
     regions: [
@@ -1210,7 +1227,7 @@ export const flags = [
     id: 'cameroon',
     name: 'Cameroon',
     difficulty: 'medium',
-    mapPosition: { x: 50, y: 60 },
+    mapPosition: { x: 50.41, y: 58.81, region: 'africa' },
     palette: [color('green'), color('red'), color('yellow')],
     previewColors: [COLORS.green, COLORS.red, COLORS.yellow],
     regions: [
@@ -1225,7 +1242,7 @@ export const flags = [
     id: 'palau',
     name: 'Palau',
     difficulty: 'easy',
-    mapPosition: { x: 85, y: 60 },
+    mapPosition: { x: 84.33, y: 57.24, region: 'oceania' },
     palette: [{ name: 'Sky Blue', hex: COLORS.skyBlue }, color('yellow')],
     previewColors: [COLORS.skyBlue, COLORS.yellow],
     regions: [
@@ -1238,7 +1255,7 @@ export const flags = [
     id: 'trinidad-and-tobago',
     name: 'Trinidad and Tobago',
     difficulty: 'medium',
-    mapPosition: { x: 33, y: 57 },
+    mapPosition: { x: 30.02, y: 55.36, region: 'caribbean' },
     palette: [color('red'), color('white'), color('black')],
     previewColors: [COLORS.red, COLORS.black, COLORS.red],
     regions: [
@@ -1252,7 +1269,7 @@ export const flags = [
     id: 'timor-leste',
     name: 'Timor-Leste',
     difficulty: 'medium',
-    mapPosition: { x: 83, y: 68 },
+    mapPosition: { x: 81.9, y: 65.98, region: 'asia' },
     palette: [color('red'), color('yellow'), color('black'), color('white')],
     previewColors: [COLORS.red, COLORS.yellow, COLORS.black],
     regions: [
@@ -1267,7 +1284,7 @@ export const flags = [
     id: 'cyprus',
     name: 'Cyprus',
     difficulty: 'medium',
-    mapPosition: { x: 57, y: 45 },
+    mapPosition: { x: 56.13, y: 41.83, region: 'asia' },
     palette: [color('white'), { name: 'Copper', hex: COLORS.cyprusCopper }, color('green')],
     previewColors: [COLORS.white, COLORS.cyprusCopper, COLORS.white],
     regions: [
@@ -1281,7 +1298,7 @@ export const flags = [
     id: 'albania',
     name: 'Albania',
     difficulty: 'medium',
-    mapPosition: { x: 53, y: 41 },
+    mapPosition: { x: 52.53, y: 38.28, region: 'europe' },
     palette: [color('red'), color('black')],
     previewColors: [COLORS.red, COLORS.black, COLORS.red],
     regions: [
@@ -1294,7 +1311,7 @@ export const flags = [
     id: 'kyrgyzstan',
     name: 'Kyrgyzstan',
     difficulty: 'medium',
-    mapPosition: { x: 68, y: 39 },
+    mapPosition: { x: 67.65, y: 37.63, region: 'asia' },
     palette: [color('red'), color('yellow')],
     previewColors: [COLORS.red, COLORS.yellow, COLORS.red],
     regions: [
@@ -1309,7 +1326,7 @@ export const flags = [
     id: 'kazakhstan',
     name: 'Kazakhstan',
     difficulty: 'hard',
-    mapPosition: { x: 66, y: 33 },
+    mapPosition: { x: 66.02, y: 32.73, region: 'asia' },
     palette: [{ name: 'Turquoise', hex: COLORS.bahamasAqua }, color('yellow')],
     previewColors: [COLORS.bahamasAqua, COLORS.yellow, COLORS.bahamasAqua],
     regions: [
@@ -1325,7 +1342,7 @@ export const flags = [
     id: 'seychelles',
     name: 'Seychelles',
     difficulty: 'medium',
-    mapPosition: { x: 61, y: 66 },
+    mapPosition: { x: 62.36, y: 63.78, region: 'africa' },
     palette: [color('blue'), color('yellow'), color('red'), color('white'), color('green')],
     previewColors: [COLORS.blue, COLORS.yellow, COLORS.red],
     regions: [
@@ -1341,7 +1358,7 @@ export const flags = [
     id: 'cape-verde',
     name: 'Cape Verde',
     difficulty: 'hard',
-    mapPosition: { x: 40, y: 54 },
+    mapPosition: { x: 40.39, y: 53.14, region: 'africa' },
     palette: [color('blue'), color('white'), color('red'), color('yellow')],
     previewColors: [COLORS.blue, COLORS.white, COLORS.red],
     regions: [
@@ -1357,7 +1374,7 @@ export const flags = [
     id: 'mozambique',
     name: 'Mozambique',
     difficulty: 'hard',
-    mapPosition: { x: 56, y: 72 },
+    mapPosition: { x: 57.45, y: 68.76, region: 'africa' },
     palette: [color('green'), color('white'), color('black'), color('yellow'), color('red')],
     previewColors: [COLORS.green, COLORS.black, COLORS.yellow],
     regions: [
@@ -1375,7 +1392,7 @@ export const flags = [
     id: 'marshall-islands',
     name: 'Marshall Islands',
     difficulty: 'medium',
-    mapPosition: { x: 93, y: 58 },
+    mapPosition: { x: 94.5, y: 57.46, region: 'oceania' },
     palette: [color('blue'), color('orange'), color('white')],
     previewColors: [COLORS.blue, COLORS.orange, COLORS.white],
     regions: [
@@ -1390,7 +1407,7 @@ export const flags = [
     id: 'gabon',
     name: 'Gabon',
     difficulty: 'easy',
-    mapPosition: { x: 50, y: 63 },
+    mapPosition: { x: 50.23, y: 61.5, region: 'africa' },
     palette: [color('green'), color('yellow'), color('blue')],
     previewColors: [COLORS.green, COLORS.yellow, COLORS.blue],
     regions: [
@@ -1404,7 +1421,7 @@ export const flags = [
     id: 'bosnia',
     name: 'Bosnia and Herzegovina',
     difficulty: 'medium',
-    mapPosition: { x: 53, y: 40 },
+    mapPosition: { x: 51.96, y: 36.06, region: 'europe' },
     palette: [color('blue'), color('yellow'), color('white')],
     previewColors: [COLORS.blue, COLORS.yellow, COLORS.white],
     regions: [
@@ -1418,7 +1435,7 @@ export const flags = [
     id: 'nauru',
     name: 'Nauru',
     difficulty: 'easy',
-    mapPosition: { x: 92, y: 64 },
+    mapPosition: { x: 93.31, y: 61.54, region: 'oceania' },
     palette: [color('blue'), color('yellow'), color('white')],
     previewColors: [COLORS.blue, COLORS.yellow, COLORS.white],
     regions: [
@@ -1432,7 +1449,7 @@ export const flags = [
     id: 'dominican-republic',
     name: 'Dominican Republic',
     difficulty: 'medium',
-    mapPosition: { x: 30, y: 50 },
+    mapPosition: { x: 27.32, y: 50.93, region: 'caribbean' },
     palette: [color('blue'), color('red'), color('white'), color('green')],
     previewColors: [COLORS.blue, COLORS.white, COLORS.red],
     regions: [
@@ -1450,7 +1467,7 @@ export const flags = [
     id: 'honduras',
     name: 'Honduras',
     difficulty: 'easy',
-    mapPosition: { x: 24, y: 53 },
+    mapPosition: { x: 22.81, y: 53.3, region: 'caribbean' },
     palette: [color('blue'), color('white')],
     previewColors: [COLORS.blue, COLORS.white, COLORS.blue],
     regions: [
@@ -1465,7 +1482,7 @@ export const flags = [
     id: 'sierra-leone',
     name: 'Sierra Leone',
     difficulty: 'easy',
-    mapPosition: { x: 43, y: 58 },
+    mapPosition: { x: 43.68, y: 56.65, region: 'africa' },
     palette: [color('green'), color('white'), { name: 'Sky Blue', hex: COLORS.skyBlue }],
     previewColors: [COLORS.green, COLORS.white, COLORS.skyBlue],
     regions: [
@@ -1479,7 +1496,7 @@ export const flags = [
     id: 'st-kitts-and-nevis',
     name: 'St. Kitts and Nevis',
     difficulty: 'hard',
-    mapPosition: { x: 32, y: 52 },
+    mapPosition: { x: 29.51, y: 51.91, region: 'caribbean' },
     palette: [color('green'), color('yellow'), color('black'), color('red'), color('white')],
     previewColors: [COLORS.green, COLORS.black, COLORS.red],
     regions: [
@@ -1496,7 +1513,7 @@ export const flags = [
     id: 'algeria',
     name: 'Algeria',
     difficulty: 'medium',
-    mapPosition: { x: 50, y: 46 },
+    mapPosition: { x: 47.72, y: 46.26, region: 'africa' },
     palette: [color('green'), color('white'), color('red')],
     previewColors: [COLORS.green, COLORS.white, COLORS.red],
     regions: [
@@ -1511,7 +1528,7 @@ export const flags = [
     id: 'liberia',
     name: 'Liberia',
     difficulty: 'hard',
-    mapPosition: { x: 44, y: 60 },
+    mapPosition: { x: 44.32, y: 57.81, region: 'africa' },
     palette: [color('red'), color('white'), color('blue')],
     previewColors: [COLORS.red, COLORS.white, COLORS.blue],
     regions: [
@@ -1535,7 +1552,7 @@ export const flags = [
     id: 'south-sudan',
     name: 'South Sudan',
     difficulty: 'medium',
-    mapPosition: { x: 55, y: 58 },
+    mapPosition: { x: 55.39, y: 57.39, region: 'africa' },
     palette: [color('black'), color('white'), color('red'), color('green'), color('blue'), color('yellow')],
     previewColors: [COLORS.black, COLORS.red, COLORS.green],
     regions: [
@@ -1553,7 +1570,7 @@ export const flags = [
     id: 'sudan',
     name: 'Sudan',
     difficulty: 'medium',
-    mapPosition: { x: 55, y: 54 },
+    mapPosition: { x: 55.07, y: 52.46, region: 'africa' },
     palette: [color('red'), color('white'), color('black'), color('green')],
     previewColors: [COLORS.red, COLORS.white, COLORS.black],
     regions: [
@@ -1568,7 +1585,7 @@ export const flags = [
     id: 'vatican-city',
     name: 'Vatican City',
     difficulty: 'medium',
-    mapPosition: { x: 51, y: 40 },
+    mapPosition: { x: 50.4, y: 37.48, region: 'europe' },
     palette: [color('yellow'), color('white')],
     previewColors: [COLORS.yellow, COLORS.white],
     regions: [
@@ -1583,7 +1600,7 @@ export const flags = [
     id: 'uzbekistan',
     name: 'Uzbekistan',
     difficulty: 'hard',
-    mapPosition: { x: 65, y: 37 },
+    mapPosition: { x: 64.72, y: 37.61, region: 'asia' },
     palette: [{ name: 'Sky Blue', hex: COLORS.skyBlue }, color('white'), color('red'), color('green')],
     previewColors: [COLORS.skyBlue, COLORS.white, COLORS.green],
     regions: [
@@ -1602,7 +1619,7 @@ export const flags = [
     id: 'cambodia',
     name: 'Cambodia',
     difficulty: 'medium',
-    mapPosition: { x: 76, y: 58 },
+    mapPosition: { x: 75.97, y: 54.47, region: 'asia' },
     palette: [color('blue'), color('red'), color('white')],
     previewColors: [COLORS.blue, COLORS.red, COLORS.blue],
     regions: [
@@ -1617,7 +1634,7 @@ export const flags = [
     id: 'laos',
     name: 'Laos',
     difficulty: 'easy',
-    mapPosition: { x: 75, y: 54 },
+    mapPosition: { x: 75.43, y: 50.75, region: 'asia' },
     palette: [color('red'), color('blue'), color('white')],
     previewColors: [COLORS.red, COLORS.blue, COLORS.red],
     regions: [
@@ -1632,7 +1649,7 @@ export const flags = [
     id: 'myanmar',
     name: 'Myanmar',
     difficulty: 'easy',
-    mapPosition: { x: 73, y: 52 },
+    mapPosition: { x: 73.56, y: 49.56, region: 'asia' },
     palette: [color('yellow'), color('green'), color('red'), color('white')],
     previewColors: [COLORS.yellow, COLORS.green, COLORS.red],
     regions: [
@@ -1647,7 +1664,7 @@ export const flags = [
     id: 'angola',
     name: 'Angola',
     difficulty: 'medium',
-    mapPosition: { x: 51, y: 69 },
+    mapPosition: { x: 51.94, y: 67.8, region: 'africa' },
     palette: [{ name: 'Red', hex: COLORS.angolaRed }, { name: 'Black', hex: COLORS.pureBlack }, { name: 'Yellow', hex: COLORS.angolaYellow }],
     previewColors: [COLORS.angolaRed, COLORS.angolaYellow, COLORS.pureBlack],
     regions: [
@@ -1663,7 +1680,7 @@ export const flags = [
     id: 'sao-tome-and-principe',
     name: 'São Tomé and Príncipe',
     difficulty: 'medium',
-    mapPosition: { x: 43, y: 66 },
+    mapPosition: { x: 48.89, y: 60.74, region: 'africa' },
     palette: [{ name: 'Green', hex: COLORS.saoTomeGreen }, { name: 'Yellow', hex: COLORS.saoTomeYellow }, { name: 'Red', hex: COLORS.saoTomeRed }, { name: 'Black', hex: COLORS.pureBlack }],
     previewColors: [COLORS.saoTomeGreen, COLORS.saoTomeYellow, COLORS.saoTomeRed],
     regions: [
@@ -1680,7 +1697,7 @@ export const flags = [
     id: 'andorra',
     name: 'Andorra',
     difficulty: 'hard',
-    mapPosition: { x: 48, y: 38 },
+    mapPosition: { x: 47.37, y: 37.07, region: 'europe' },
     palette: [{ name: 'Blue', hex: COLORS.andorraBlue }, { name: 'Yellow', hex: COLORS.andorraYellow }, { name: 'Red', hex: COLORS.andorraRed }],
     previewColors: [COLORS.andorraBlue, COLORS.andorraYellow, COLORS.andorraRed],
     regions: [
@@ -1698,7 +1715,7 @@ export const flags = [
     id: 'antigua-and-barbuda',
     name: 'Antigua and Barbuda',
     difficulty: 'medium',
-    mapPosition: { x: 34, y: 52 },
+    mapPosition: { x: 29.78, y: 51.9, region: 'caribbean' },
     palette: [{ name: 'Red', hex: COLORS.antiguaRed }, { name: 'Black', hex: COLORS.pureBlack }, { name: 'Blue', hex: COLORS.antiguaBlue }, color('white'), { name: 'Yellow', hex: COLORS.antiguaYellow }],
     previewColors: [COLORS.antiguaRed, COLORS.pureBlack, COLORS.antiguaBlue],
     regions: [
@@ -1708,6 +1725,123 @@ export const flags = [
       region({ id: 'blue-band', label: 'Blue band', type: 'polygon', attrs: { points: '58.7,78.3 241.3,78.3 208.7,121.7 91.3,121.7' }, correctColor: COLORS.antiguaBlue, hint: 'The middle band is blue, like the Caribbean Sea.' }),
       region({ id: 'white-band', label: 'White band', type: 'polygon', attrs: { points: '91.3,121.7 208.7,121.7 150,200' }, correctColor: COLORS.white, hint: 'White fills the point of the V, like a sandy beach.' }),
       region({ id: 'yellow-sun', label: 'Rising sun', type: 'polygon', attrs: { points: '84.8,78.3 118,71.9 89.8,53.3 122.9,60.2 103.9,32.2 131.9,51.2 125,18.1 143.6,46.3 150,13.1 156.4,46.3 175,18.1 168.1,51.2 196.1,32.2 177.1,60.2 210.2,53.3 182,71.9 215.2,78.3' }, correctColor: COLORS.antiguaYellow, strokeWidth: 2, hint: 'The rising sun is yellow, for a new day.' })
+    ]
+  },
+  {
+    viewBox: '0 0 400 200',
+    id: 'kuwait',
+    name: 'Kuwait',
+    difficulty: 'medium',
+    mapPosition: { x: 60.09, y: 45.09, region: 'asia' },
+    palette: [{ name: 'Green', hex: COLORS.kuwaitGreen }, color('white'), { name: 'Red', hex: COLORS.kuwaitRed }, { name: 'Black', hex: COLORS.pureBlack }],
+    previewColors: [COLORS.kuwaitGreen, COLORS.white, COLORS.kuwaitRed],
+    regions: [
+      region({ id: 'green-stripe', label: 'Top green stripe', type: 'rect', attrs: { x: 0, y: 0, width: 400, height: 66.67 }, correctColor: COLORS.kuwaitGreen, hint: 'Green is the top stripe.' }),
+      region({ id: 'white-stripe', label: 'Middle white stripe', type: 'rect', attrs: { x: 0, y: 66.67, width: 400, height: 66.67 }, correctColor: COLORS.white, hint: 'White is the middle stripe.' }),
+      region({ id: 'red-stripe', label: 'Bottom red stripe', type: 'rect', attrs: { x: 0, y: 133.34, width: 400, height: 66.66 }, correctColor: COLORS.kuwaitRed, hint: 'Red is the bottom stripe.' }),
+      region({ id: 'black-shape', label: 'Black shape at the flagpole', type: 'polygon', attrs: { points: '0,0 100,66.67 100,133.34 0,200' }, correctColor: COLORS.pureBlack, hint: 'The shape at the flagpole is black. A shape like this is called a trapezoid!' })
+    ]
+  },
+  {
+    ...flagBase,
+    id: 'bhutan',
+    name: 'Bhutan',
+    difficulty: 'hard',
+    mapPosition: { x: 71.96, y: 46.18, region: 'asia' },
+    palette: [{ name: 'Yellow', hex: COLORS.bhutanYellow }, { name: 'Orange', hex: COLORS.bhutanOrange }, color('white')],
+    previewColors: [COLORS.bhutanYellow, COLORS.white, COLORS.bhutanOrange],
+    regions: [
+      region({ id: 'yellow-triangle', label: 'Top yellow triangle', type: 'polygon', attrs: { points: '0,0 300,0 0,200' }, correctColor: COLORS.bhutanYellow, hint: 'Yellow is the top half, for the king.' }),
+      region({ id: 'orange-triangle', label: 'Bottom orange triangle', type: 'polygon', attrs: { points: '300,0 300,200 0,200' }, correctColor: COLORS.bhutanOrange, hint: 'Orange is the bottom half, for the Buddhist faith.' }),
+      region({ id: 'dragon-legs', label: 'Dragon legs and spikes', type: 'path', attrs: { d: DRAGON_LEGS_PATH }, correctColor: COLORS.white, strokeWidth: 1.5, hint: 'The thunder dragon is white from its spikes to its claws.' }),
+      region({ id: 'dragon-body', label: 'Dragon body', type: 'path', attrs: { d: DRAGON_BODY_PATH }, correctColor: COLORS.white, strokeWidth: 1.5, hint: 'The body of the thunder dragon is white.' }),
+      region({ id: 'dragon-head', label: 'Dragon head', type: 'path', attrs: { d: DRAGON_HEAD_PATH }, correctColor: COLORS.white, strokeWidth: 1.5, hint: 'The dragon\'s head is white too.' }),
+      region({ id: 'dragon-jewels', label: 'Four jewels', type: 'path', attrs: { d: 'M224.5 78 a7.5 7.5 0 1 0 15 0 a7.5 7.5 0 1 0 -15 0 Z M206 140 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z M133.5 135 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 Z M116 172 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0 Z' }, correctColor: COLORS.white, strokeWidth: 1.5, hint: 'The dragon holds white jewels in its claws.' })
+    ]
+  },
+  {
+    ...flagBase,
+    id: 'st-vincent',
+    name: 'St. Vincent and the Grenadines',
+    difficulty: 'medium',
+    mapPosition: { x: 29.91, y: 54.23, region: 'caribbean' },
+    palette: [{ name: 'Blue', hex: COLORS.stVincentBlue }, { name: 'Gold', hex: COLORS.stVincentGold }, { name: 'Green', hex: COLORS.stVincentGreen }],
+    previewColors: [COLORS.stVincentBlue, COLORS.stVincentGold, COLORS.stVincentGreen],
+    regions: [
+      region({ id: 'blue-stripe', label: 'Left blue stripe', type: 'rect', attrs: { x: 0, y: 0, width: 75, height: 200 }, correctColor: COLORS.stVincentBlue, hint: 'Blue is next to the flagpole.' }),
+      region({ id: 'gold-stripe', label: 'Wide gold stripe', type: 'rect', attrs: { x: 75, y: 0, width: 150, height: 200 }, correctColor: COLORS.stVincentGold, hint: 'The wide middle stripe is gold, like the sunshine.' }),
+      region({ id: 'green-stripe', label: 'Right green stripe', type: 'rect', attrs: { x: 225, y: 0, width: 75, height: 200 }, correctColor: COLORS.stVincentGreen, hint: 'Green goes on the free end.' }),
+      region({ id: 'left-diamond', label: 'Left diamond', type: 'polygon', attrs: { points: '127.5,65 146.25,97.5 127.5,130 108.75,97.5' }, correctColor: COLORS.stVincentGreen, strokeWidth: 2, hint: 'The three diamonds are green. They make a V for Vincent!' }),
+      region({ id: 'right-diamond', label: 'Right diamond', type: 'polygon', attrs: { points: '172.5,65 191.25,97.5 172.5,130 153.75,97.5' }, correctColor: COLORS.stVincentGreen, strokeWidth: 2, hint: 'The three diamonds are green. They make a V for Vincent!' }),
+      region({ id: 'bottom-diamond', label: 'Bottom diamond', type: 'polygon', attrs: { points: '150,104 168.75,136.5 150,169 131.25,136.5' }, correctColor: COLORS.stVincentGreen, strokeWidth: 2, hint: 'The three diamonds are green. They make a V for Vincent!' })
+    ]
+  },
+  {
+    ...flagBase,
+    id: 'barbados',
+    name: 'Barbados',
+    difficulty: 'medium',
+    mapPosition: { x: 30.4, y: 54.19, region: 'caribbean' },
+    palette: [{ name: 'Blue', hex: COLORS.barbadosBlue }, { name: 'Gold', hex: COLORS.barbadosGold }, { name: 'Black', hex: COLORS.pureBlack }],
+    previewColors: [COLORS.barbadosBlue, COLORS.barbadosGold, COLORS.barbadosBlue],
+    regions: [
+      region({ id: 'left-blue-stripe', label: 'Left blue stripe', type: 'rect', attrs: { x: 0, y: 0, width: 100, height: 200 }, correctColor: COLORS.barbadosBlue, hint: 'Blue is next to the flagpole, like the sea.' }),
+      region({ id: 'gold-stripe', label: 'Middle gold stripe', type: 'rect', attrs: { x: 100, y: 0, width: 100, height: 200 }, correctColor: COLORS.barbadosGold, hint: 'The middle stripe is gold, like the sandy beaches.' }),
+      region({ id: 'right-blue-stripe', label: 'Right blue stripe', type: 'rect', attrs: { x: 200, y: 0, width: 100, height: 200 }, correctColor: COLORS.barbadosBlue, hint: 'Blue is on the free end too, like the sky.' }),
+      region({ id: 'black-trident', label: 'Trident', type: 'path', attrs: { d: 'M150 51.5 C146.8 60.4 143.4 69.6 136.4 76.7 C138.6 76 142.4 75.3 144.9 75.4 L144.9 112.7 L133.8 113.5 C132.8 101.2 130.1 91.4 126.9 81.4 C126.7 80 122.7 74.8 125.8 75.7 C126.2 75.8 130.3 77.4 129.6 76.6 C124 70.8 115.8 66.6 107.9 65.4 C107.2 65.2 106.8 65.6 107.4 66.4 C117.9 82.6 126.8 101.8 126.7 124.5 C130.8 124.5 140.7 122.1 144.8 122.1 L144.8 148.4 L155.2 148.4 L155.2 122.1 C159.3 122.1 169.2 124.5 173.3 124.5 C173.2 101.8 182.1 82.6 192.6 66.4 C193.2 65.6 192.8 65.2 192.1 65.4 C184.2 66.6 176 70.8 170.4 76.6 C169.7 77.4 173.8 75.8 174.2 75.7 C177.3 74.8 173.3 80 173.1 81.4 C169.9 91.4 167.2 101.2 166.2 113.5 L155.1 112.7 L155.1 75.4 C157.6 75.3 161.4 76 163.6 76.7 C156.6 69.6 153.2 60.4 150 51.5 Z' }, correctColor: COLORS.pureBlack, strokeWidth: 1.5, hint: 'The trident in the middle is black.' })
+    ]
+  },
+  {
+    ...flagBase,
+    id: 'lesotho',
+    name: 'Lesotho',
+    difficulty: 'medium',
+    mapPosition: { x: 54.79, y: 77.48, region: 'africa' },
+    palette: [{ name: 'Blue', hex: COLORS.lesothoBlue }, color('white'), { name: 'Green', hex: COLORS.lesothoGreen }, { name: 'Black', hex: COLORS.pureBlack }],
+    previewColors: [COLORS.lesothoBlue, COLORS.white, COLORS.lesothoGreen],
+    regions: [
+      region({ id: 'blue-stripe', label: 'Top blue stripe', type: 'rect', attrs: { x: 0, y: 0, width: 300, height: 60 }, correctColor: COLORS.lesothoBlue, hint: 'Blue is the top stripe, for rain.' }),
+      region({ id: 'white-stripe', label: 'Middle white stripe', type: 'rect', attrs: { x: 0, y: 60, width: 300, height: 80 }, correctColor: COLORS.white, hint: 'The middle stripe is white, for peace. It is a little wider.' }),
+      region({ id: 'green-stripe', label: 'Bottom green stripe', type: 'rect', attrs: { x: 0, y: 140, width: 300, height: 60 }, correctColor: COLORS.lesothoGreen, hint: 'Green is the bottom stripe, for the land.' }),
+      region({ id: 'black-hat', label: 'Basotho hat', type: 'path', attrs: { d: 'M150 63.2 A2.8 2.8 0 0 1 152.5 64.7 C158.4 65.4 161.5 69.7 162.6 74.7 C163.9 80.5 162.5 88.5 158.4 96.8 L174.2 117.8 L176.7 116.6 L182.5 128.9 A70.8 70.8 0 0 1 117.5 128.9 L123.3 116.6 L125.8 117.8 L141.6 96.8 C137.5 88.5 136.1 80.5 137.4 74.7 C138.5 69.7 141.6 65.4 147.5 64.7 A2.8 2.8 0 0 1 150 63.2 Z M156.3 93.9 C159.5 86.8 160.5 80 159.5 75.5 C158.6 71.5 156.6 68.6 152.6 68 L152.6 78.2 L157.6 83.2 L153.6 83.2 L153.6 90.4 Z M143.7 93.9 L146.4 90.4 L146.4 83.2 L142.4 83.2 L147.4 78.2 L147.4 68 C143.4 68.6 141.4 71.5 140.5 75.5 C139.5 80 140.5 86.8 143.7 93.9 Z', fillRule: 'evenodd' }, correctColor: COLORS.pureBlack, strokeWidth: 1, hint: 'The pointy straw hat, called a mokorotlo, is black.' })
+    ]
+  },
+  {
+    ...flagBase,
+    id: 'botswana',
+    name: 'Botswana',
+    difficulty: 'easy',
+    mapPosition: { x: 53.66, y: 73.26, region: 'africa' },
+    palette: [{ name: 'Light Blue', hex: COLORS.botswanaBlue }, color('white'), { name: 'Black', hex: COLORS.pureBlack }],
+    previewColors: [COLORS.botswanaBlue, COLORS.pureBlack, COLORS.botswanaBlue],
+    regions: [
+      region({ id: 'top-blue-stripe', label: 'Top blue stripe', type: 'rect', attrs: { x: 0, y: 0, width: 300, height: 75 }, correctColor: COLORS.botswanaBlue, hint: 'Light blue is on top, for water and rain.' }),
+      region({ id: 'upper-white-stripe', label: 'Upper white stripe', type: 'rect', attrs: { x: 0, y: 75, width: 300, height: 8.33 }, correctColor: COLORS.white, strokeWidth: 2, hint: 'Thin white stripes border the black stripe.' }),
+      region({ id: 'black-stripe', label: 'Middle black stripe', type: 'rect', attrs: { x: 0, y: 83.33, width: 300, height: 33.34 }, correctColor: COLORS.pureBlack, hint: 'The middle stripe is black. With the white, it looks like a zebra!' }),
+      region({ id: 'lower-white-stripe', label: 'Lower white stripe', type: 'rect', attrs: { x: 0, y: 116.67, width: 300, height: 8.33 }, correctColor: COLORS.white, strokeWidth: 2, hint: 'Thin white stripes border the black stripe.' }),
+      region({ id: 'bottom-blue-stripe', label: 'Bottom blue stripe', type: 'rect', attrs: { x: 0, y: 125, width: 300, height: 75 }, correctColor: COLORS.botswanaBlue, hint: 'Light blue is on the bottom too.' })
+    ]
+  },
+  {
+    viewBox: '0 0 500 300',
+    id: 'grenada',
+    name: 'Grenada',
+    difficulty: 'hard',
+    mapPosition: { x: 29.81, y: 54.76, region: 'caribbean' },
+    palette: [{ name: 'Red', hex: COLORS.grenadaRed }, { name: 'Yellow', hex: COLORS.grenadaYellow }, { name: 'Green', hex: COLORS.grenadaGreen }],
+    previewColors: [COLORS.grenadaRed, COLORS.grenadaYellow, COLORS.grenadaGreen],
+    regions: [
+      region({ id: 'red-border', label: 'Red border', type: 'rect', attrs: { x: 0, y: 0, width: 500, height: 300 }, correctColor: COLORS.grenadaRed, hint: 'The border all the way around is red.' }),
+      region({ id: 'top-yellow', label: 'Top triangle', type: 'polygon', attrs: { points: '42,42 458,42 250,150' }, correctColor: COLORS.grenadaYellow, hint: 'The top and bottom triangles are yellow.' }),
+      region({ id: 'bottom-yellow', label: 'Bottom triangle', type: 'polygon', attrs: { points: '42,258 458,258 250,150' }, correctColor: COLORS.grenadaYellow, hint: 'The top and bottom triangles are yellow.' }),
+      region({ id: 'left-green', label: 'Left triangle', type: 'polygon', attrs: { points: '42,42 250,150 42,258' }, correctColor: COLORS.grenadaGreen, hint: 'The left and right triangles are green.' }),
+      region({ id: 'right-green', label: 'Right triangle', type: 'polygon', attrs: { points: '458,42 250,150 458,258' }, correctColor: COLORS.grenadaGreen, hint: 'The left and right triangles are green.' }),
+      region({ id: 'red-circle', label: 'Center circle', type: 'circle', attrs: { cx: 250, cy: 150, r: 36 }, correctColor: COLORS.grenadaRed, strokeWidth: 3, hint: 'The circle in the middle is red.' }),
+      region({ id: 'center-star', label: 'Center star', type: 'polygon', attrs: { points: starPoints(250, 150, 33, 12.6) }, correctColor: COLORS.grenadaYellow, strokeWidth: 2, hint: 'The star in the middle is yellow.' }),
+      region({ id: 'top-stars', label: 'Three top stars', type: 'path', attrs: { d: `${starPath(150, 21, 19.5, 7.5)} ${starPath(250, 21, 19.5, 7.5)} ${starPath(350, 21, 19.5, 7.5)}` }, correctColor: COLORS.grenadaYellow, strokeWidth: 2, hint: 'The stars in the border are yellow.' }),
+      region({ id: 'bottom-stars', label: 'Three bottom stars', type: 'path', attrs: { d: `${starPath(150, 279, 19.5, 7.5)} ${starPath(250, 279, 19.5, 7.5)} ${starPath(350, 279, 19.5, 7.5)}` }, correctColor: COLORS.grenadaYellow, strokeWidth: 2, hint: 'The stars in the border are yellow.' }),
+      region({ id: 'nutmeg-seed', label: 'Nutmeg seed', type: 'path', attrs: { d: 'M83.9 149 C94.7 153.1 105.5 163.8 109.5 174.7 L100.1 180.1 L92 185.4 C85.3 176 81.2 161.2 83.9 149 Z' }, correctColor: COLORS.grenadaRed, strokeWidth: 2, hint: 'The seed peeking out of the nutmeg is red.' }),
+      region({ id: 'nutmeg-pod', label: 'Nutmeg pod', type: 'path', attrs: { d: 'M62.3 111.2 C71.8 131.4 42 173.3 92 185.4 C85.3 176 81.2 161.2 83.9 149 C94.7 153.1 105.5 163.8 109.5 174.7 C128.4 123.3 74.5 128.8 62.3 111.2 Z' }, correctColor: COLORS.grenadaYellow, strokeWidth: 2, hint: 'The nutmeg pod is yellow. Grenada is called the Island of Spice!' })
     ]
   }
 ];

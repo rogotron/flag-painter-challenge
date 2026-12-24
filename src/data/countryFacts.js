@@ -598,5 +598,47 @@ export const countryFacts = {
     language: 'English',
     hello: 'Hello!',
     goodbye: 'Goodbye!'
+  },
+  kuwait: {
+    capital: 'Kuwait City',
+    language: 'Arabic',
+    hello: 'Marhaba',
+    goodbye: 'Ma\'a as-salama'
+  },
+  bhutan: {
+    capital: 'Thimphu',
+    language: 'Dzongkha',
+    hello: 'Kuzu zangpo la',
+    goodbye: 'Lok shu ley jel gey'
+  },
+  'st-vincent': {
+    capital: 'Kingstown',
+    language: 'English',
+    hello: 'Hello',
+    goodbye: 'Goodbye'
+  },
+  barbados: {
+    capital: 'Bridgetown',
+    language: 'English',
+    hello: 'Hello',
+    goodbye: 'Goodbye'
+  },
+  lesotho: {
+    capital: 'Maseru',
+    language: 'Sesotho',
+    hello: 'Lumela',
+    goodbye: 'Sala hantle'
+  },
+  botswana: {
+    capital: 'Gaborone',
+    language: 'Setswana',
+    hello: 'Dumela',
+    goodbye: 'Sala sentle'
+  },
+  grenada: {
+    capital: 'St. George\'s',
+    language: 'English',
+    hello: 'Hello',
+    goodbye: 'Goodbye'
   }
 };

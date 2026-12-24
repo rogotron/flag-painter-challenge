@@ -398,5 +398,33 @@ export const animalFacts = {
   'antigua-and-barbuda': {
     animal: 'Frigatebird',
     fact: 'Barbuda has one of the world\'s biggest frigatebird colonies, and the males puff up a giant red throat pouch to show off.'
+  },
+  kuwait: {
+    animal: 'Crab plover',
+    fact: 'These black-and-white birds dig long tunnels in the sand of Kuwait\'s Bubiyan Island to keep their eggs safe from the hot sun.'
+  },
+  bhutan: {
+    animal: 'Takin',
+    fact: 'The takin is Bhutan\'s national animal. It looks like a mix of a goat and a cow, with a big round nose!'
+  },
+  'st-vincent': {
+    animal: 'St. Vincent parrot',
+    fact: 'This rainbow-colored parrot is the national bird, and it lives wild only in the forests of the island of St. Vincent.'
+  },
+  barbados: {
+    animal: 'Flying fish',
+    fact: 'Flying fish leap out of the sea and glide on fins that look like wings. Barbados is called the Land of the Flying Fish.'
+  },
+  lesotho: {
+    animal: 'Bearded vulture',
+    fact: 'This giant bird soars over Lesotho\'s Maloti Mountains and drops bones onto rocks to crack them open for dinner.'
+  },
+  botswana: {
+    animal: 'Plains zebra',
+    fact: 'The zebra is Botswana\'s national animal. Thousands of zebras walk a very long way across the country to find fresh grass.'
+  },
+  grenada: {
+    animal: 'Grenada dove',
+    fact: 'This shy dove is Grenada\'s national bird. It lives nowhere else in the world, and only a small number are left.'
   }
 };

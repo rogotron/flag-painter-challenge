@@ -1,5 +1,7 @@
 # Goodbye phrases and audio audit
 
+> Update 2026-12-24: Kuwait, Bhutan, St. Vincent and the Grenadines, Barbados, Lesotho, Botswana and Grenada were added (107 countries). Kuwait and the English-speaking islands reuse recordings already listed on this page. Dzongkha, Sesotho and Setswana have no recording and use the computer voice. Phrases were checked against Omniglot (Dzongkha) and the Unisa online courses (Sesotho, Setswana), not by a native speaker.
+
 > Update 2026-12-23: Angola, São Tomé and Príncipe, Andorra, and Antigua and Barbuda were added (100 countries). Angola and São Tomé use [Pt adeus.ogg](https://commons.wikimedia.org/wiki/File:Pt%20adeus.ogg) (Memie, CC BY-SA 3.0); Andorra uses [Ca-Adéu.mp3](https://commons.wikimedia.org/wiki/File:Ca-Ad%C3%A9u.mp3) (gonsalet, CC BY-SA 4.0). The computer voice no longer reads the display text: see `src/data/speakAs.js`. The rest of this page describes the original 96-country review.
 
 Reviewed 2026-10-14. All 96 country facts have a Goodbye phrase in the same language(s) and order as Hello. Display follows the existing Latin-script/ASCII transliteration convention. No Hello wording, recording mapping, speech-language mapping, CSS, or gameplay was changed.

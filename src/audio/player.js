@@ -1,8 +1,9 @@
-import { getDisplayText, getRecording, planSpeech, planText } from './speechPlan.js';
+import { getDisplayText, getRecording, getTextRecording, planSpeech, planText } from './speechPlan.js';
 
 const KID_SPEECH_RATE = 0.78;
 const RECORDING_START_TIMEOUT = 4000;
 const RECORDING_PLAY_TIMEOUT = 12000;
+const GAME_VOICE_PLAY_TIMEOUT = 25000; // some Twin Flags notes are long
 const SPEECH_START_TIMEOUT = 3000;
 const RECORDING_RETRY_DELAY = 60000;
 const MAX_SPEECH_ATTEMPTS = 3;
@@ -212,7 +213,8 @@ const speak = (request, attempt = 1, options = { avoid: new Set(), forcePhonetic
 const playRecording = (request, recording) => {
   const { countryId, field, onStatus } = request;
   const id = playbackId;
-  const displayText = getDisplayText(countryId, field);
+  const displayText = request.text || getDisplayText(countryId, field);
+  const { isGameVoice } = recording;
 
   const fallBack = (clip, reason) => {
     if (id !== playbackId) return;
@@ -239,8 +241,11 @@ const playRecording = (request, recording) => {
     audioElement.onplaying = () => {
       if (id !== playbackId) return;
       clearTimer();
-      timerId = window.setTimeout(() => fallBack(clip, 'stalled'), RECORDING_PLAY_TIMEOUT);
-      onStatus(`Playing human recording: ${displayText}`);
+      timerId = window.setTimeout(
+        () => fallBack(clip, 'stalled'),
+        isGameVoice ? GAME_VOICE_PLAY_TIMEOUT : RECORDING_PLAY_TIMEOUT
+      );
+      onStatus(`${isGameVoice ? 'Playing' : 'Playing human recording'}: ${displayText}`);
     };
     audioElement.onended = () => {
       if (id !== playbackId) return;
@@ -261,13 +266,7 @@ const playRecording = (request, recording) => {
   playClip(0);
 };
 
-// Call this directly from a tap handler: nothing before the first sound is
-// asynchronous, because iOS blocks audio that starts after the tap has ended.
-export const pronounce = ({ countryId, field, onStatus = () => {}, voiceOnly = false }) => {
-  stopPronunciation();
-  const request = { countryId, field, onStatus };
-  const recording = voiceOnly ? null : getRecording(countryId, field);
-
+const play = (request, recording) => {
   if (recording && typeof window.Audio !== 'undefined') {
     audioElement = audioElement || new window.Audio();
 
@@ -281,8 +280,15 @@ export const pronounce = ({ countryId, field, onStatus = () => {}, voiceOnly = f
   speak(request);
 };
 
+// Call this directly from a tap handler: nothing before the first sound is
+// asynchronous, because iOS blocks audio that starts after the tap has ended.
+export const pronounce = ({ countryId, field, onStatus = () => {}, voiceOnly = false }) => {
+  stopPronunciation();
+  play({ countryId, field, onStatus }, voiceOnly ? null : getRecording(countryId, field));
+};
+
 // Reads any English sentence aloud. Call it directly from a tap handler too.
 export const speakText = (text, onStatus = () => {}) => {
   stopPronunciation();
-  speak({ text, countryId: 'none', field: 'text', onStatus });
+  play({ text, countryId: 'none', field: 'text', onStatus }, getTextRecording(text));
 };

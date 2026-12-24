@@ -4,6 +4,7 @@ import { goodbyeRecordings } from '../data/goodbyeRecordings.js';
 import { greetingRecordings } from '../data/greetingRecordings.js';
 import { speakAs } from '../data/speakAs.js';
 import { speechLanguages } from '../data/speechLanguages.js';
+import { nameClips, textClips } from '../data/voiceClips.js';
 
 // Decides what is said, in which language and by which voice. Nothing in this
 // file touches the browser, so the rules can be checked from Node as well.
@@ -38,6 +39,9 @@ const PREFERRED_LOCALES = {
 const POOR_VOICES =
   /^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|eddy|flo|fred|good news|grandma|grandpa|hysterical|jester|junior|kathy|organ|pipe organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox)\b/i;
 
+// Newer voices that sound much more like a person, where a device has them.
+const NATURAL_VOICES = /natural|neural|premium|enhanced|^google /i;
+
 export const normalizeLanguage = (code) => {
   const [base, ...rest] = String(code || '').replace(/_/g, '-').toLowerCase().split('-');
   return [LANGUAGE_ALIASES[base] || base, ...rest].join('-');
@@ -49,7 +53,8 @@ const isCantonese = (voice) => /^zh-(hk|mo|yue)|^zh-hant-hk/.test(normalizeLangu
 
 const pickBest = (candidates) => {
   const score = (voice) =>
-    (POOR_VOICES.test(voice.name) ? 0 : 4) + (voice.default ? 2 : 0) + (voice.localService ? 1 : 0);
+    (POOR_VOICES.test(voice.name) ? 0 : 8) +
+    (NATURAL_VOICES.test(voice.name) ? 4 : 0) + (voice.default ? 2 : 0) + (voice.localService ? 1 : 0);
 
   return candidates.reduce(
     (best, voice) => (!best || score(voice) > score(best) ? voice : best),
@@ -124,7 +129,18 @@ const flagById = Object.fromEntries(allFlags.map((flag) => [flag.id, flag]));
 export const getDisplayText = (countryId, field) =>
   field === 'name' ? flagById[countryId].name : countryFacts[countryId][field];
 
+// Clips made for the game in one of its own two voices. See scripts/make-voice-clips.mjs.
+const voiceClip = (file) => ({ isGameVoice: true, clips: [{ src: `/voices/${file}.mp3` }] });
+
+export const getTextRecording = (text) =>
+  Object.hasOwn(textClips, text) ? voiceClip(textClips[text]) : null;
+
 export const getRecording = (countryId, field) => {
+  if (field === 'name' || field === 'capital') {
+    const isUpToDate = nameClips[`${countryId}/${field}`] === getDisplayText(countryId, field);
+    return isUpToDate ? voiceClip(`${countryId}-${field}`) : null;
+  }
+
   if (field === 'hello') return greetingRecordings[countryId] || null;
   if (field === 'goodbye') return goodbyeRecordings[countryId] || null;
   return null;

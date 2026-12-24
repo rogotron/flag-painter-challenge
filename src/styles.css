@@ -190,118 +190,153 @@ h2 {
   pointer-events: none;
 }
 
-.world-map-panel {
-  position: relative;
-  width: 100%;
-  min-height: 520px;
+.map-help {
+  margin: 0 0 10px;
+  font-weight: 800;
+}
+
+.map-region-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.map-region-buttons button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 14px;
   border: 3px solid #111111;
   border-radius: 8px;
-  background: #bfe9f8;
-  overflow: hidden;
+  background: #ffffff;
+  color: #111111;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.map-region-buttons button:hover {
+  background: #f5c542;
+}
+
+.world-map-panel {
+  position: relative;
+  /* A wide zoomed map must scroll here, not stretch the page. */
+  width: 0;
+  min-width: 100%;
+  border: 3px solid #111111;
+  border-radius: 8px;
+  background: #5fafd8;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
   box-shadow: 5px 5px 0 #111111;
 }
 
 .world-map-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map-canvas {
+  position: relative;
+}
+
+.map-canvas .world-map-art {
   position: absolute;
   inset: 0;
-  width: 100%;
   height: 100%;
 }
 
-.map-ocean {
-  fill: url("#ocean-gradient");
+.world-map-art path {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
 }
 
-.map-grid path {
+.map-shallows {
   fill: none;
-  stroke: rgba(31, 95, 191, 0.14);
-  stroke-width: 1.5;
-  stroke-dasharray: 6 10;
+  stroke: rgba(214, 243, 250, 0.55);
+  stroke-width: 9;
 }
 
 .map-land {
   fill: url("#land-gradient");
-  stroke: #111111;
-  stroke-width: 3.8;
-  stroke-linejoin: round;
-  stroke-linecap: round;
 }
 
-.map-island {
-  fill: url("#land-gradient");
-  stroke: #111111;
-  stroke-width: 3;
-  stroke-linejoin: round;
-  stroke-linecap: round;
+.map-ice {
+  fill: #f4f9fb;
 }
 
-.map-sea-inlet {
-  fill: url("#ocean-gradient");
-  stroke: #111111;
-  stroke-width: 2.2;
-  stroke-linejoin: round;
-  stroke-linecap: round;
+.map-borders {
+  fill: none;
+  stroke: rgba(60, 60, 40, 0.38);
+  stroke-width: 0.8;
 }
 
-.map-marker-layer {
-  position: absolute;
-  inset: 0;
+.map-coast {
+  fill: none;
+  stroke: #3f5b46;
+  stroke-width: 1.1;
+}
+
+.map-region-hit {
+  fill: transparent;
+  cursor: pointer;
+  transition: fill 150ms ease;
+}
+
+.map-region-hit:hover {
+  fill: rgba(245, 197, 66, 0.55);
+}
+
+.map-leaders {
+  pointer-events: none;
+}
+
+.map-leaders line {
+  stroke: #111111;
+  stroke-width: 1.5;
+}
+
+.map-leaders circle {
+  fill: #ff5a5f;
+  stroke: #111111;
+  stroke-width: 1.5;
 }
 
 .map-marker {
   position: absolute;
-  min-width: 48px;
-  min-height: 48px;
+  display: grid;
+  place-items: center;
   padding: 0;
   border: 0;
   background: transparent;
   color: #111111;
   cursor: pointer;
   transform: translate(-50%, -50%);
-  z-index: 2;
-}
-
-.marker-dot {
-  width: 17px;
-  height: 17px;
-  margin: 0 auto;
-  border: 2.5px solid #111111;
-  border-radius: 999px;
-  background: #ff5a5f;
-  display: block;
-  box-shadow: 2px 2px 0 #111111;
-  transition: transform 150ms ease, background 150ms ease;
 }
 
 .marker-label {
-  max-width: 98px;
-  margin-top: 4px;
-  padding: 2px 5px;
+  padding: 4px 8px;
   border: 2px solid #111111;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  display: block;
-  font-size: 0.62rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  font-size: 0.74rem;
   font-weight: 900;
   line-height: 1.05;
   box-shadow: 1px 1px 0 #111111;
 }
 
-.map-marker:hover,
-.map-marker:focus-visible {
-  z-index: 3;
-  outline: none;
-}
-
-.map-marker:hover .marker-dot,
-.map-marker:focus-visible .marker-dot {
-  background: #f5c542;
-  transform: scale(1.35);
-}
-
+.map-marker:hover .marker-label,
 .map-marker:focus-visible .marker-label {
+  background: #f5c542;
+}
+
+.map-marker:focus-visible {
   outline: 3px solid #1f5fbf;
-  outline-offset: 2px;
+  border-radius: 12px;
 }
 
 .game-layout {
@@ -872,14 +907,6 @@ h2 {
 
   .palette {
     grid-template-columns: repeat(4, 1fr);
-  }
-
-  .world-map-panel {
-    min-height: 430px;
-  }
-
-  .marker-label {
-    display: none;
   }
 
   .swatch {

@@ -37,7 +37,7 @@ export const libraryFlags = [
     name: 'Chad',
     difficulty: 'easy',
     viewBox: '0 0 300 200',
-    mapPosition: { x: 52, y: 55 },
+    mapPosition: { x: 52.12, y: 53.11, region: 'africa' },
     palette: [{ name: 'Dark Blue', hex: '#002664' }, { name: 'Yellow', hex: '#fecb00' }, { name: 'Red', hex: '#c60c30' }],
     previewColors: ['#002664', '#fecb00', '#c60c30'],
     regions: [
@@ -51,7 +51,7 @@ export const libraryFlags = [
     name: 'Monaco',
     difficulty: 'easy',
     viewBox: '0 0 250 200',
-    mapPosition: { x: 50, y: 39 },
+    mapPosition: { x: 49, y: 36.29, region: 'europe' },
     palette: [color('red'), color('white')],
     previewColors: [COLORS.red, COLORS.white],
     regions: [
@@ -64,7 +64,7 @@ export const libraryFlags = [
     name: 'Côte d\'Ivoire',
     difficulty: 'easy',
     viewBox: '0 0 300 200',
-    mapPosition: { x: 45, y: 59 },
+    mapPosition: { x: 45.4, y: 57.25, region: 'africa' },
     palette: [color('orange'), color('white'), color('green')],
     previewColors: [COLORS.orange, COLORS.white, COLORS.green],
     regions: tricolorBands(['orange', 'white', 'green'], 300, bandLabels)
@@ -74,7 +74,7 @@ export const libraryFlags = [
     name: 'Luxembourg',
     difficulty: 'easy',
     viewBox: '0 0 333.33 200',
-    mapPosition: { x: 50, y: 35 },
+    mapPosition: { x: 48.63, y: 32.26, region: 'europe' },
     palette: [color('red'), color('white'), { name: 'Light Blue', hex: '#00a3e0' }],
     previewColors: [COLORS.red, COLORS.white, '#00a3e0'],
     regions: [
@@ -88,7 +88,7 @@ export const libraryFlags = [
     name: 'Senegal',
     difficulty: 'medium',
     viewBox: '0 0 300 200',
-    mapPosition: { x: 42, y: 55 },
+    mapPosition: { x: 42.84, y: 53.12, region: 'africa' },
     palette: [color('green'), color('yellow'), color('red')],
     previewColors: [COLORS.green, COLORS.yellow, COLORS.red],
     regions: [
@@ -101,7 +101,7 @@ export const libraryFlags = [
     name: 'Mali',
     difficulty: 'easy',
     viewBox: '0 0 300 200',
-    mapPosition: { x: 46, y: 53 },
+    mapPosition: { x: 46.38, y: 51.16, region: 'africa' },
     palette: [color('green'), color('yellow'), color('red')],
     previewColors: [COLORS.green, COLORS.yellow, COLORS.red],
     regions: tricolorBands(['green', 'yellow', 'red'], 300, bandLabels)
@@ -111,7 +111,7 @@ export const libraryFlags = [
     name: 'Moldova',
     difficulty: 'hard',
     viewBox: '0 0 400 200',
-    mapPosition: { x: 56, y: 37 },
+    mapPosition: { x: 54.86, y: 33.84, region: 'europe' },
     palette: [{ name: 'Blue', hex: '#0046ae' }, { name: 'Yellow', hex: '#ffd200' }, { name: 'Red', hex: '#cc092f' }, color('brown')],
     previewColors: ['#0046ae', '#ffd200', '#cc092f'],
     regions: [
@@ -128,7 +128,7 @@ export const libraryFlags = [
     name: 'Haiti',
     difficulty: 'hard',
     viewBox: '0 0 333.33 200',
-    mapPosition: { x: 29, y: 50 },
+    mapPosition: { x: 26.88, y: 50.85, region: 'caribbean' },
     palette: [{ name: 'Blue', hex: '#00209f' }, { name: 'Red', hex: '#d21034' }, color('white'), color('green'), color('brown')],
     previewColors: ['#00209f', '#ffffff', '#d21034'],
     regions: [
@@ -145,7 +145,7 @@ export const libraryFlags = [
     name: 'Liechtenstein',
     difficulty: 'medium',
     viewBox: '0 0 333.33 200',
-    mapPosition: { x: 51, y: 37 },
+    mapPosition: { x: 49.6, y: 34.06, region: 'europe' },
     palette: [{ name: 'Blue', hex: '#002b7f' }, { name: 'Red', hex: '#ce1126' }, { name: 'Gold', hex: '#ffd83d' }],
     previewColors: ['#002b7f', '#ffd83d', '#ce1126'],
     regions: [

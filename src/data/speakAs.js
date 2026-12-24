@@ -232,5 +232,26 @@ export const speakAs = {
   'antigua-and-barbuda': {
     name: 'An-tee-guh and Bar-byoo-duh',
     capital: 'Saint John\'s'
-  }
+  },
+  kuwait: { hello: say('مرحبا', 'mar-hah-bah'), goodbye: maAsSalama },
+  bhutan: {
+    name: 'Boo-tahn',
+    capital: 'Tim-pooh',
+    hello: say('སྐུ་གཟུགས་བཟང་པོ་ལགས', 'koo-zoo zahng-poh lah'),
+    goodbye: say('ལོག་ཤུལ་ལས་འབྱལ་གེ', 'lohk shoo lay jell gay')
+  },
+  'st-vincent': { name: 'Saint Vincent and the Grenadeens' },
+  barbados: { name: 'Bar-bay-dohss' },
+  lesotho: {
+    name: 'Leh-soo-too',
+    capital: 'Mah-seh-roo',
+    hello: say('Lumela', 'doo-meh-lah'),
+    goodbye: say('Sala hantle', 'sah-lah hahn-tleh')
+  },
+  botswana: {
+    capital: 'Hah-boh-roh-nay',
+    hello: say('Dumela', 'doo-meh-lah'),
+    goodbye: say('Sala sentle', 'sah-lah sen-tleh')
+  },
+  grenada: { name: 'Gruh-nay-duh', capital: 'Saint George\'s' }
 };

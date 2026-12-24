@@ -98,5 +98,12 @@ export const speechLanguages = {
   angola: 'pt-PT',
   'sao-tome-and-principe': 'pt-PT',
   andorra: 'ca-ES',
-  'antigua-and-barbuda': 'en'
+  'antigua-and-barbuda': 'en',
+  kuwait: 'ar-KW',
+  bhutan: 'dz-BT',
+  'st-vincent': 'en',
+  barbados: 'en-BB',
+  lesotho: 'st-LS',
+  botswana: 'tn-BW',
+  grenada: 'en'
 };

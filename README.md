@@ -32,9 +32,18 @@ npm run build
 - **Flagpole** (`src/flagpole/`): full-screen scene that raises any flag given to it as one inline SVG. `breath.js` turns blowing on the microphone into wind; it only measures loudness on the device.
 - `src/data/libraryFlags.js` holds flags that are built like the others but are not in the painting list yet. To make one paintable, move it into `flags.js` and add its country facts.
 
+## World Map
+
+- `src/components/WorldMapSelector.jsx` shows the world, then zooms into a region from `src/data/mapRegions.js`.
+- A flag's `mapPosition` is a percentage of the whole map (Miller projection) plus its region id.
+- `src/components/placeMarkers.js` spreads the name tags so none overlap.
+- `src/data/worldMapPaths.js` holds generated outlines from Natural Earth (public domain).
+
 ## Pronunciation
 
-- `src/audio/player.js` plays a human recording when there is one and falls back to the computer voice.
+- `src/audio/player.js` plays a clip when there is one and falls back to the device's voice.
+- Hello and goodbye use human recordings where available. Country names and capitals are spoken by Puck, questions and Twin Flags notes by Heart: two [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) voices (Apache 2.0), saved in `public/voices`.
+- After adding a country, run `scripts/make-voice-clips.mjs` (its first lines explain how).
 - `src/audio/speechPlan.js` chooses the words, language and voice.
 - `src/data/speakAs.js` holds optional spoken text for names, capitals and greetings, separate from the text on screen.
 - `/voice-test` is a parent-only page, not linked from the game, for hearing every field on a device.
