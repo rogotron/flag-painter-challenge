@@ -1,17 +1,19 @@
 // Draws a flag as cloth: the picture is cut into thin upright slices and each one
 // is shifted by a moving sine wave. The first slice never moves, and the wave
-// grows toward the free end. strength 0 draws a flat flag.
-export const drawWavingFlag = (context, picture, { width, height, top, seconds, strength }) => {
+// grows toward the free end. strength 0 draws a flat flag. gust is 0-1: blowing
+// makes the waves taller and adds a fast flutter.
+export const drawWavingFlag = (context, picture, { width, height, top, seconds, strength, gust = 0 }) => {
   const step = Math.max(2, Math.round(width / 340));
   const sourceScale = picture.width / width;
   const edge = [];
+  const waveHeight = 0.075 * (1 + gust * 0.8);
 
   for (let x = 0; x < width; x += step) {
     const along = x / width;
     const phase = along * Math.PI * 3.1 - seconds * 4.4;
-    const ripple = Math.sin(phase) + 0.3 * Math.sin(phase * 1.7 + 1.3);
+    const ripple = Math.sin(phase) + 0.3 * Math.sin(phase * 1.7 + 1.3) + gust * 0.35 * Math.sin(phase * 2.9);
     const reach = Math.pow(along, 0.85);
-    const y = top + strength * height * (0.075 * reach * ripple + 0.035 * along * along);
+    const y = top + strength * height * (waveHeight * reach * ripple + 0.035 * along * along);
     const sliceWidth = Math.min(step, width - x);
 
     context.drawImage(

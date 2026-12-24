@@ -52,15 +52,19 @@ const savePicture = async (svg, name) => {
 };
 
 function TemplateThumbnail({ template, ratio }) {
+  const regions = getTemplateRegions(template, ratio);
+  // Pieces of one background share a gray.
+  const groups = [...new Set(regions.map((region) => region.partOf || region.id))];
+
   return (
     <svg viewBox={`0 0 ${getFlagWidth(ratio)} ${FLAG_HEIGHT}`} aria-hidden="true">
-      {getTemplateRegions(template, ratio).map((region, index) => {
+      {regions.map((region) => {
         const Shape = region.type;
         return (
           <Shape
             key={region.id}
             {...region.attrs}
-            fill={TEMPLATE_GRAYS[index % TEMPLATE_GRAYS.length]}
+            fill={TEMPLATE_GRAYS[groups.indexOf(region.partOf || region.id) % TEMPLATE_GRAYS.length]}
             stroke="#5b6470"
             strokeWidth="3"
           />

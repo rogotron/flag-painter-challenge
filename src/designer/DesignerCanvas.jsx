@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { MoveDiagonal2, RotateCw } from 'lucide-react';
 import SvgRegion from '../components/SvgRegion.jsx';
-import { EMPTY_COLOR, getShapeTransform } from './DesignSvg.jsx';
+import { getRegionColor, getShapeTransform } from './DesignSvg.jsx';
 import { snapPosition, snapRotation, sortShapes } from './designModel.js';
 import { symbols } from './symbols.js';
 import { FLAG_HEIGHT, getCantonSize, getFlagWidth, getTemplateRegions } from './templates.js';
@@ -224,7 +224,7 @@ function DesignerCanvas({ editor, dispatch, selectedColor }) {
               key={region.id}
               className="flag-region"
               region={{ ...region, stroke: '#111111', strokeWidth: 1.2 }}
-              fill={design.regionColors[region.id] || EMPTY_COLOR}
+              fill={getRegionColor(design, region)}
               onActivate={handleRegionTap}
             />
           ))}

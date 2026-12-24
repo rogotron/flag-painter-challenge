@@ -109,6 +109,38 @@ const commonPalette = [
   color('skyBlue')
 ];
 
+// A background that a cross or band cuts into separate parts, so each part can
+// be painted on its own. The cuts must lie underneath the shape drawn on top.
+const splitField = ({ id, label, correctColor, hint }, pieces) =>
+  Object.entries(pieces).map(([place, points]) =>
+    region({
+      id: `${id}-${place.replaceAll(' ', '-')}`,
+      label: `${label}, ${place}`,
+      type: 'polygon',
+      attrs: { points },
+      correctColor,
+      hint
+    })
+  );
+
+const cornersAround = (x, y) => ({
+  'top left': `0,0 ${x},0 ${x},${y} 0,${y}`,
+  'top right': `${x},0 300,0 300,${y} ${x},${y}`,
+  'bottom left': `0,${y} ${x},${y} ${x},200 0,200`,
+  'bottom right': `${x},${y} 300,${y} 300,200 ${x},200`
+});
+
+const unionTriangles = {
+  'top left': '0,0 150,0 150,100',
+  'top right': '150,0 300,0 150,100',
+  'right top': '300,0 300,100 150,100',
+  'right bottom': '300,100 300,200 150,100',
+  'bottom right': '300,200 150,200 150,100',
+  'bottom left': '150,200 0,200 150,100',
+  'left bottom': '0,200 0,100 150,100',
+  'left top': '0,100 0,0 150,100'
+};
+
 const flagBase = {
   viewBox: '0 0 300 200'
 };
@@ -430,7 +462,7 @@ export const flags = [
     palette: [{ name: 'Sweden Blue', hex: COLORS.swedenBlue }, color('yellow')],
     previewColors: [COLORS.swedenBlue, COLORS.yellow, COLORS.swedenBlue],
     regions: [
-      region({ id: 'blue-field', label: 'Blue field', type: 'rect', attrs: { x: 0, y: 0, width: 300, height: 200 }, correctColor: COLORS.swedenBlue, hint: 'Sweden has a blue field.' }),
+      ...splitField({ id: 'blue-field', label: 'Blue field', correctColor: COLORS.swedenBlue, hint: 'Sweden has a blue field.' }, cornersAround(105, 100)),
       region({ id: 'vertical-yellow-cross', label: 'Vertical yellow cross bar', type: 'rect', attrs: { x: 88, y: 0, width: 34, height: 200 }, correctColor: COLORS.yellow, hint: 'The cross is yellow.' }),
       region({ id: 'horizontal-yellow-cross', label: 'Horizontal yellow cross bar', type: 'rect', attrs: { x: 0, y: 83, width: 300, height: 34 }, correctColor: COLORS.yellow, hint: 'The cross is yellow.' })
     ]
@@ -531,7 +563,7 @@ export const flags = [
     palette: [color('red'), color('white')],
     previewColors: [COLORS.red, COLORS.white, COLORS.red],
     regions: [
-      region({ id: 'red-field', label: 'Red field', type: 'rect', attrs: { x: 0, y: 0, width: 300, height: 200 }, correctColor: COLORS.red, hint: 'Denmark has a red field.' }),
+      ...splitField({ id: 'red-field', label: 'Red field', correctColor: COLORS.red, hint: 'Denmark has a red field.' }, cornersAround(105, 99)),
       region({ id: 'vertical-white-cross', label: 'Vertical white cross bar', type: 'rect', attrs: { x: 88, y: 0, width: 34, height: 200 }, correctColor: COLORS.white, hint: 'The Nordic cross is white.' }),
       region({ id: 'horizontal-white-cross', label: 'Horizontal white cross bar', type: 'rect', attrs: { x: 0, y: 82, width: 300, height: 34 }, correctColor: COLORS.white, hint: 'The Nordic cross is white.' })
     ]
@@ -775,7 +807,7 @@ export const flags = [
     palette: [color('white'), color('blue')],
     previewColors: [COLORS.white, COLORS.blue, COLORS.white],
     regions: [
-      region({ id: 'white-field', label: 'White field', type: 'rect', attrs: { x: 0, y: 0, width: 300, height: 200 }, correctColor: COLORS.white, hint: 'Finland has a white background.' }),
+      ...splitField({ id: 'white-field', label: 'White field', correctColor: COLORS.white, hint: 'Finland has a white background.' }, cornersAround(113, 99)),
       region({ id: 'vertical-blue-cross', label: 'Vertical blue cross bar', type: 'rect', attrs: { x: 92, y: 0, width: 42, height: 200 }, correctColor: COLORS.blue, hint: 'The vertical part of the Nordic cross is blue.' }),
       region({ id: 'horizontal-blue-cross', label: 'Horizontal blue cross bar', type: 'rect', attrs: { x: 0, y: 78, width: 300, height: 42 }, correctColor: COLORS.blue, hint: 'The horizontal part of the Nordic cross is blue.' })
     ]
@@ -789,7 +821,7 @@ export const flags = [
     palette: [color('red'), color('white'), color('blue')],
     previewColors: [COLORS.red, COLORS.white, COLORS.blue],
     regions: [
-      region({ id: 'red-field', label: 'Red field', type: 'rect', attrs: { x: 0, y: 0, width: 300, height: 200 }, correctColor: COLORS.red, hint: 'Norway has a red background.' }),
+      ...splitField({ id: 'red-field', label: 'Red field', correctColor: COLORS.red, hint: 'Norway has a red background.' }, cornersAround(112, 100)),
       region({ id: 'vertical-white-cross', label: 'Vertical white border', type: 'rect', attrs: { x: 84, y: 0, width: 56, height: 200 }, correctColor: COLORS.white, hint: 'White borders the blue cross.' }),
       region({ id: 'horizontal-white-cross', label: 'Horizontal white border', type: 'rect', attrs: { x: 0, y: 72, width: 300, height: 56 }, correctColor: COLORS.white, hint: 'White borders the blue cross.' }),
       region({ id: 'vertical-blue-cross', label: 'Vertical blue cross bar', type: 'rect', attrs: { x: 98, y: 0, width: 28, height: 200 }, correctColor: COLORS.blue, hint: 'The inner cross is blue.' }),
@@ -910,7 +942,7 @@ export const flags = [
     palette: [{ name: 'Navy', hex: COLORS.australiaNavy }, color('white'), color('red')],
     previewColors: [COLORS.australiaNavy, COLORS.white, COLORS.red],
     regions: [
-      region({ id: 'navy-field', label: 'Navy field', type: 'rect', attrs: { x: 0, y: 0, width: 300, height: 200 }, correctColor: COLORS.australiaNavy, hint: 'The Union Jack has a dark blue background.' }),
+      ...splitField({ id: 'navy-field', label: 'Navy field', correctColor: COLORS.australiaNavy, hint: 'The Union Jack has a dark blue background.' }, unionTriangles),
       region({ id: 'white-diagonal-a', label: 'White diagonal band', type: 'polygon', attrs: { points: '0,0 28,0 300,172 300,200 272,200 0,28' }, correctColor: COLORS.white, strokeWidth: 2, hint: 'The broad diagonal bands are white.' }),
       region({ id: 'white-diagonal-b', label: 'Other white diagonal band', type: 'polygon', attrs: { points: '272,0 300,0 300,28 28,200 0,200 0,172' }, correctColor: COLORS.white, strokeWidth: 2, hint: 'The broad diagonal bands are white.' }),
       region({ id: 'red-diagonal-a', label: 'Red diagonal band', type: 'polygon', attrs: { points: '0,0 14,0 300,182 300,200 286,200 0,18' }, correctColor: COLORS.red, strokeWidth: 1.5, hint: 'The narrow diagonal bands are red.' }),
@@ -1025,7 +1057,7 @@ export const flags = [
     palette: [color('blue'), color('white'), color('red')],
     previewColors: [COLORS.blue, COLORS.white, COLORS.red],
     regions: [
-      region({ id: 'blue-field', label: 'Blue field', type: 'rect', attrs: { x: 0, y: 0, width: 300, height: 200 }, correctColor: COLORS.blue, hint: 'Iceland has a blue background.' }),
+      ...splitField({ id: 'blue-field', label: 'Blue field', correctColor: COLORS.blue, hint: 'Iceland has a blue background.' }, cornersAround(112, 100)),
       region({ id: 'vertical-white-cross', label: 'Vertical white border', type: 'rect', attrs: { x: 84, y: 0, width: 56, height: 200 }, correctColor: COLORS.white, hint: 'White borders the red cross.' }),
       region({ id: 'horizontal-white-cross', label: 'Horizontal white border', type: 'rect', attrs: { x: 0, y: 72, width: 300, height: 56 }, correctColor: COLORS.white, hint: 'White borders the red cross.' }),
       region({ id: 'vertical-red-cross', label: 'Vertical red cross bar', type: 'rect', attrs: { x: 98, y: 0, width: 28, height: 200 }, correctColor: COLORS.red, hint: 'The inner cross is red.' }),
@@ -1074,7 +1106,7 @@ export const flags = [
     palette: [color('white'), color('blue')],
     previewColors: [COLORS.white, COLORS.blue, COLORS.white],
     regions: [
-      region({ id: 'white-field', label: 'White field', type: 'rect', attrs: { x: 0, y: 0, width: 300, height: 200 }, correctColor: COLORS.white, hint: 'Israel has a white background.' }),
+      ...splitField({ id: 'white-field', label: 'White field', correctColor: COLORS.white, hint: 'Israel has a white background.' }, { top: '0,0 300,0 300,40 0,40', middle: '0,40 300,40 300,160 0,160', bottom: '0,160 300,160 300,200 0,200' }),
       region({ id: 'top-blue-stripe', label: 'Top blue stripe', type: 'rect', attrs: { x: 0, y: 30, width: 300, height: 20 }, correctColor: COLORS.blue, hint: 'A blue stripe runs near the top.' }),
       region({ id: 'bottom-blue-stripe', label: 'Bottom blue stripe', type: 'rect', attrs: { x: 0, y: 150, width: 300, height: 20 }, correctColor: COLORS.blue, hint: 'A blue stripe runs near the bottom.' }),
       region({ id: 'star-of-david', label: 'Star of David', type: 'path', attrs: { d: 'M150 70 L124 115 L176 115 Z M150 130 L124 85 L176 85 Z' }, correctColor: COLORS.blue, strokeWidth: 2.5, hint: 'The six-pointed star in the center is blue.' })
@@ -1154,7 +1186,7 @@ export const flags = [
     palette: [color('white'), color('red')],
     previewColors: [COLORS.white, COLORS.red, COLORS.white],
     regions: [
-      region({ id: 'white-field', label: 'White field', type: 'rect', attrs: { x: 0, y: 0, width: 300, height: 200 }, correctColor: COLORS.white, hint: 'England has a white background.' }),
+      ...splitField({ id: 'white-field', label: 'White field', correctColor: COLORS.white, hint: 'England has a white background.' }, cornersAround(150, 100)),
       region({ id: 'vertical-red-cross', label: 'Vertical cross bar', type: 'rect', attrs: { x: 130, y: 0, width: 40, height: 200 }, correctColor: COLORS.red, hint: 'The cross of St George is red.' }),
       region({ id: 'horizontal-red-cross', label: 'Horizontal cross bar', type: 'rect', attrs: { x: 0, y: 80, width: 300, height: 40 }, correctColor: COLORS.red, hint: 'The cross of St George is red.' })
     ]
@@ -1210,7 +1242,7 @@ export const flags = [
     palette: [color('red'), color('white'), color('black')],
     previewColors: [COLORS.red, COLORS.black, COLORS.red],
     regions: [
-      region({ id: 'red-field', label: 'Red field', type: 'rect', attrs: { x: 0, y: 0, width: 300, height: 200 }, correctColor: COLORS.red, hint: 'Trinidad and Tobago has a red background.' }),
+      ...splitField({ id: 'red-field', label: 'Red field', correctColor: COLORS.red, hint: 'Trinidad and Tobago has a red background.' }, { 'top right': '45,0 300,0 300,170', 'bottom left': '0,0 45,0 300,170 300,200 0,200' }),
       region({ id: 'white-diagonal', label: 'White diagonal band', type: 'polygon', attrs: { points: '0,0 90,0 300,140 300,200' }, correctColor: COLORS.white, strokeWidth: 2, hint: 'A white band runs diagonally across the flag.' }),
       region({ id: 'black-diagonal', label: 'Black diagonal band', type: 'polygon', attrs: { points: '25,0 65,0 300,157 300,183' }, correctColor: COLORS.black, strokeWidth: 2, hint: 'The middle of the diagonal band is black.' })
     ]
@@ -1313,7 +1345,7 @@ export const flags = [
     palette: [color('blue'), color('white'), color('red'), color('yellow')],
     previewColors: [COLORS.blue, COLORS.white, COLORS.red],
     regions: [
-      region({ id: 'blue-field', label: 'Blue field', type: 'rect', attrs: { x: 0, y: 0, width: 300, height: 200 }, correctColor: COLORS.blue, hint: 'Cape Verde has a deep blue background like the ocean.' }),
+      ...splitField({ id: 'blue-field', label: 'Blue field', correctColor: COLORS.blue, hint: 'Cape Verde has a deep blue background like the ocean.' }, { top: '0,0 300,0 300,125 0,125', bottom: '0,125 300,125 300,200 0,200' }),
       region({ id: 'upper-white-stripe', label: 'Upper white stripe', type: 'rect', attrs: { x: 0, y: 100, width: 300, height: 16.67 }, correctColor: COLORS.white, strokeWidth: 2, hint: 'A white stripe sits above the red one.' }),
       region({ id: 'red-stripe', label: 'Red stripe', type: 'rect', attrs: { x: 0, y: 116.67, width: 300, height: 16.67 }, correctColor: COLORS.red, strokeWidth: 2, hint: 'The thin middle stripe is red, like a road across the sea.' }),
       region({ id: 'lower-white-stripe', label: 'Lower white stripe', type: 'rect', attrs: { x: 0, y: 133.34, width: 300, height: 16.66 }, correctColor: COLORS.white, strokeWidth: 2, hint: 'A white stripe sits below the red one.' }),
@@ -1347,7 +1379,7 @@ export const flags = [
     palette: [color('blue'), color('orange'), color('white')],
     previewColors: [COLORS.blue, COLORS.orange, COLORS.white],
     regions: [
-      region({ id: 'blue-field', label: 'Blue field', type: 'rect', attrs: { x: 0, y: 0, width: 300, height: 200 }, correctColor: COLORS.blue, hint: 'The ocean background is blue.' }),
+      ...splitField({ id: 'blue-field', label: 'Blue field', correctColor: COLORS.blue, hint: 'The ocean background is blue.' }, { top: '0,0 300,0 300,18 0,200', bottom: '0,200 300,18 300,200' }),
       region({ id: 'orange-ray', label: 'Orange ray', type: 'polygon', attrs: { points: '0,200 245,0 300,0 300,18' }, correctColor: COLORS.orange, strokeWidth: 2, hint: 'The upper ray is orange, for bravery and the sunrise.' }),
       region({ id: 'white-ray', label: 'White ray', type: 'polygon', attrs: { points: '0,200 300,18 300,75' }, correctColor: COLORS.white, strokeWidth: 2, hint: 'The lower ray is white, for peace.' }),
       region({ id: 'white-star', label: 'White star', type: 'polygon', attrs: { points: starPoints(70, 48, 34, 21, 12) }, correctColor: COLORS.white, strokeWidth: 2, hint: 'The many-pointed star in the corner is white.' })
@@ -1376,7 +1408,7 @@ export const flags = [
     palette: [color('blue'), color('yellow'), color('white')],
     previewColors: [COLORS.blue, COLORS.yellow, COLORS.white],
     regions: [
-      region({ id: 'blue-field', label: 'Blue field', type: 'rect', attrs: { x: 0, y: 0, width: 300, height: 200 }, correctColor: COLORS.blue, hint: 'The background is blue.' }),
+      ...splitField({ id: 'blue-field', label: 'Blue field', correctColor: COLORS.blue, hint: 'The background is blue.' }, { left: '0,0 130,0 230,200 0,200', right: '130,0 300,0 300,200 230,200' }),
       region({ id: 'yellow-triangle', label: 'Yellow triangle', type: 'polygon', attrs: { points: '30,0 230,0 230,200' }, correctColor: COLORS.yellow, hint: 'The big triangle is yellow.' }),
       region({ id: 'white-stars', label: 'Row of white stars', type: 'path', attrs: { d: `${starPath(45, 38, 11, 4.5)} ${starPath(80, 73, 11, 4.5)} ${starPath(115, 108, 11, 4.5)} ${starPath(150, 143, 11, 4.5)} ${starPath(185, 178, 11, 4.5)}` }, correctColor: COLORS.white, strokeWidth: 1.5, hint: 'The stars along the triangle are white.' })
     ]
@@ -1390,7 +1422,7 @@ export const flags = [
     palette: [color('blue'), color('yellow'), color('white')],
     previewColors: [COLORS.blue, COLORS.yellow, COLORS.white],
     regions: [
-      region({ id: 'blue-field', label: 'Blue field', type: 'rect', attrs: { x: 0, y: 0, width: 300, height: 200 }, correctColor: COLORS.blue, hint: 'The background is blue like the Pacific Ocean.' }),
+      ...splitField({ id: 'blue-field', label: 'Blue field', correctColor: COLORS.blue, hint: 'The background is blue like the Pacific Ocean.' }, { top: '0,0 300,0 300,100 0,100', bottom: '0,100 300,100 300,200 0,200' }),
       region({ id: 'yellow-stripe', label: 'Thin yellow stripe', type: 'rect', attrs: { x: 0, y: 94, width: 300, height: 12 }, correctColor: COLORS.yellow, strokeWidth: 2, hint: 'The thin stripe across the middle is yellow, for the equator.' }),
       region({ id: 'white-star', label: 'White star', type: 'polygon', attrs: { points: starPoints(75, 150, 26, 13, 12) }, correctColor: COLORS.white, strokeWidth: 2, hint: 'The star below the stripe is white — it shows where Nauru sits.' })
     ]

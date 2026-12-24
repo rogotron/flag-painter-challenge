@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, Volume2, VolumeX, Wind } from 'lucide-react';
 import { stopPronunciation } from '../audio/player.js';
 import SpeechButton from '../components/SpeechButton.jsx';
+import { listenForBlowing } from './breath.js';
 import { drawWavingFlag } from './drawWavingFlag.js';
 import { playFanfare, readFanfareMuted, setFanfareMuted } from './fanfare.js';
 import { rasterizeSvg } from './rasterizeSvg.js';
@@ -9,11 +10,26 @@ import './flagpole.css';
 
 const RAISE_SECONDS = 3;
 const POLE_WIDTH = 12;
+const LEAF_COLORS = ['#5fae3c', '#f28c28', '#d92727', '#f5c542', '#8a5a2b'];
+const LEAVES = Array.from({ length: 12 }, (_, index) => ({
+  color: LEAF_COLORS[index % LEAF_COLORS.length],
+  offset: (index * 0.37) % 1,
+  height: 0.12 + ((index * 0.29) % 0.62),
+  speed: 0.75 + ((index * 0.23) % 0.5)
+}));
+
+const WIND_MESSAGES = {
+  off: 'Or swipe the flag to make wind.',
+  asking: 'Ask a grown-up to tap Allow.',
+  listening: 'Blow at the screen! We only check how loud it is. Nothing is recorded.',
+  unavailable: 'No microphone here. Swipe the flag to make wind!'
+};
 
 const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
 
 const getLayout = (sceneWidth, sceneHeight, ratio) => {
-  const groundHeight = Math.max(118, sceneHeight * 0.2);
+  // Tall screens have room for the name and the blowing button on the grass.
+  const groundHeight = Math.max(sceneHeight >= 600 ? 190 : 118, sceneHeight * 0.2);
   // Tall screens have room to keep the gold ball below the corner buttons.
   const poleTop = Math.max(sceneHeight >= 600 ? 118 : 78, sceneHeight * 0.1);
   const poleBottom = sceneHeight - groundHeight * 0.72;
@@ -31,7 +47,7 @@ const getLayout = (sceneWidth, sceneHeight, ratio) => {
     flagHeight,
     flagWidth,
     poleX: Math.max(18, (sceneWidth - flagWidth - POLE_WIDTH) / 2),
-    margin: flagHeight * 0.2
+    margin: flagHeight * 0.32
   };
 };
 
@@ -45,6 +61,15 @@ function FlagpoleScene({ title, onSpeak, onClose, children }) {
   const [isMuted, setIsMuted] = useState(readFanfareMuted);
   const [layout, setLayout] = useState(null);
   const [isRaised, setIsRaised] = useState(false);
+  const [windMode, setWindMode] = useState('off'); // a key of WIND_MESSAGES
+  const [hasReducedMotion] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  const meterRef = useRef(null);
+  const leavesRef = useRef(null);
+  // breath and swipe are how hard it blows right now (0-1); gust follows them smoothly.
+  const windRef = useRef({ breath: 0, swipe: 0, gust: 0, seconds: 0, lastPoint: null, deafUntil: 0 });
+  const stopListeningRef = useRef(null);
   mutedRef.current = isMuted;
 
   useEffect(() => {
@@ -86,6 +111,68 @@ function FlagpoleScene({ title, onSpeak, onClose, children }) {
 
   useEffect(() => () => stopFanfareRef.current(), []);
 
+  // The microphone is on only while the button says so and the page is in view.
+  const stopListening = () => {
+    stopListeningRef.current?.();
+    stopListeningRef.current = null;
+    windRef.current.breath = 0;
+  };
+
+  useEffect(() => {
+    const handleVisibility = () => {
+      if (!document.hidden || !stopListeningRef.current) return;
+      stopListening();
+      setWindMode('off');
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+      stopListening();
+    };
+  }, []);
+
+  const toggleBlowing = () => {
+    if (stopListeningRef.current) {
+      stopListening();
+      setWindMode('off');
+      return;
+    }
+
+    // The fanfare would sound like wind to the microphone.
+    stopFanfareRef.current();
+    setWindMode('asking');
+    stopListeningRef.current = listenForBlowing({
+      onStart: () => setWindMode('listening'),
+      onLevel: (level) => {
+        const wind = windRef.current;
+        wind.breath = performance.now() < wind.deafUntil ? 0 : level;
+      },
+      onUnavailable: () => {
+        stopListening();
+        setWindMode('unavailable');
+      }
+    });
+  };
+
+  const handleSwipe = (event) => {
+    const wind = windRef.current;
+    const { lastPoint } = wind;
+    if (event.pointerType === 'mouse' && event.buttons === 0) {
+      wind.lastPoint = null;
+      return;
+    }
+    wind.lastPoint = { x: event.clientX, y: event.clientY, time: event.timeStamp };
+    if (event.type === 'pointerdown' || !lastPoint) return;
+    const pixels = Math.hypot(event.clientX - lastPoint.x, event.clientY - lastPoint.y);
+    const speed = pixels / Math.max(1, event.timeStamp - lastPoint.time);
+    wind.swipe = Math.max(wind.swipe, Math.min(1, speed / 1.6));
+  };
+
+  const speakTitle = () => {
+    windRef.current.deafUntil = performance.now() + 2500; // do not hear our own voice
+    onSpeak();
+  };
+
   useEffect(() => {
     if (!layout) return undefined;
 
@@ -111,13 +198,35 @@ function FlagpoleScene({ title, onSpeak, onClose, children }) {
         const drawFrame = (time) => {
           if (isStopped) return;
           // A paused tab should not make the flag jump when it comes back.
-          progress.elapsed += lastTime === null ? 0 : Math.min(0.05, (time - lastTime) / 1000);
+          const delta = lastTime === null ? 0 : Math.min(0.05, (time - lastTime) / 1000);
+          progress.elapsed += delta;
           lastTime = time;
 
           const { elapsed } = progress;
           const raised = easeInOut(Math.min(1, elapsed / RAISE_SECONDS));
           const y = startY + (endY - startY) * raised;
           canvas.style.transform = `translate3d(0, ${y - margin}px, 0)`;
+
+          // Gusts build fast and die down slowly. Wind also makes the waves run faster.
+          const wind = windRef.current;
+          const target = Math.max(wind.breath, wind.swipe);
+          wind.swipe *= Math.exp(-delta / 0.6);
+          wind.gust += (target - wind.gust) * (1 - Math.exp(-delta / (target > wind.gust ? 0.12 : 0.9)));
+          wind.seconds += delta * (1 + wind.gust * 1.5);
+
+          if (meterRef.current) meterRef.current.style.transform = `scaleX(${wind.breath})`;
+
+          if (!reducedMotion.matches && leavesRef.current) {
+            const { clientWidth, clientHeight } = sceneRef.current;
+            [...leavesRef.current.children].forEach((leaf, index) => {
+              const { offset, height, speed } = LEAVES[index];
+              const along = (offset + wind.seconds * 0.32 * speed) % 1;
+              const x = along * (clientWidth + 80) - 40;
+              const drift = Math.sin(wind.seconds * 3 + index) * 24;
+              leaf.style.opacity = Math.max(0, wind.gust - 0.25) * 1.6;
+              leaf.style.transform = `translate3d(${x}px, ${height * clientHeight + drift}px, 0) rotate(${wind.seconds * 260 + index * 40}deg)`;
+            });
+          }
 
           if (!reducedMotion.matches || !isFlatDrawn) {
             const settled = Math.min(1, Math.max(0, elapsed - RAISE_SECONDS) / 1.2);
@@ -127,7 +236,8 @@ function FlagpoleScene({ title, onSpeak, onClose, children }) {
               width: flagWidth,
               height: flagHeight,
               top: margin,
-              seconds: elapsed,
+              seconds: wind.seconds,
+              gust: wind.gust,
               strength: reducedMotion.matches ? 0 : 0.35 + 0.65 * settled
             });
             isFlatDrawn = reducedMotion.matches;
@@ -183,6 +293,8 @@ function FlagpoleScene({ title, onSpeak, onClose, children }) {
           <canvas
             className="flagpole-flag"
             ref={canvasRef}
+            onPointerDown={handleSwipe}
+            onPointerMove={handleSwipe}
             style={{
               left: layout.poleX + POLE_WIDTH,
               width: layout.flagWidth + 4,
@@ -191,6 +303,14 @@ function FlagpoleScene({ title, onSpeak, onClose, children }) {
           />
         </>
       ) : null}
+
+      {hasReducedMotion ? null : (
+        <div className="flagpole-leaves" ref={leavesRef} aria-hidden="true">
+          {LEAVES.map(({ color, offset }) => (
+            <span key={offset} style={{ background: color }} />
+          ))}
+        </div>
+      )}
 
       <div className="flagpole-buttons">
         <button className="icon-button" type="button" onClick={onClose} aria-label="Go back">
@@ -207,10 +327,29 @@ function FlagpoleScene({ title, onSpeak, onClose, children }) {
         </button>
       </div>
 
-      <div className="flagpole-name big-speech" role="status">
-        <strong>{title}</strong>
-        <SpeechButton label={`Hear ${title}`} onSpeak={onSpeak} />
-        {isRaised ? <span className="visually-hidden">The flag is at the top!</span> : null}
+      <div className="flagpole-footer">
+        <div className="flagpole-name big-speech" role="status">
+          <strong>{title}</strong>
+          <SpeechButton label={`Hear ${title}`} onSpeak={speakTitle} />
+          {isRaised ? <span className="visually-hidden">The flag is at the top!</span> : null}
+        </div>
+        {isRaised && !hasReducedMotion ? (
+          <>
+            {windMode === 'unavailable' ? null : (
+              <button
+                className="action-button flagpole-blow"
+                type="button"
+                onClick={toggleBlowing}
+                aria-pressed={windMode === 'listening'}
+              >
+                <span className="flagpole-meter" ref={meterRef} />
+                <Wind size={22} />
+                <span>{windMode === 'listening' ? 'Stop listening' : 'Blow on it!'}</span>
+              </button>
+            )}
+            <p className="flagpole-hint" role="status">{WIND_MESSAGES[windMode]}</p>
+          </>
+        ) : null}
       </div>
     </div>
   );

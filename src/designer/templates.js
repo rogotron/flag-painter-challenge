@@ -22,6 +22,28 @@ const rect = (id, label, x, y, width, height) => ({
 const polygon = (id, label, points) => ({ id, label, type: 'polygon', attrs: { points } });
 const field = (W) => rect('field', 'Background', 0, 0, W, H);
 
+// Backgrounds cut up by a cross, so each piece takes its own color. partOf lets
+// flags saved when the background was one piece keep their color.
+const fieldPiece = (place, points) => ({
+  ...polygon(`field-${place.replace(' ', '-')}`, `Background, ${place}`, points),
+  partOf: 'field'
+});
+const fieldCorners = (W, x, y) => [
+  fieldPiece('top left', `0,0 ${x},0 ${x},${y} 0,${y}`),
+  fieldPiece('top right', `${x},0 ${W},0 ${W},${y} ${x},${y}`),
+  fieldPiece('bottom left', `0,${y} ${x},${y} ${x},${H} 0,${H}`),
+  fieldPiece('bottom right', `${x},${y} ${W},${y} ${W},${H} ${x},${H}`)
+];
+const fieldTriangles = (W) => {
+  const center = `${W / 2},${H / 2}`;
+  return [
+    fieldPiece('top', `0,0 ${W},0 ${center}`),
+    fieldPiece('right', `${W},0 ${W},${H} ${center}`),
+    fieldPiece('bottom', `${W},${H} 0,${H} ${center}`),
+    fieldPiece('left', `0,${H} 0,0 ${center}`)
+  ];
+};
+
 const crossPath = (W, cx, cy, thickness, left = 0, right = W, top = 0, bottom = H) => {
   const half = thickness / 2;
   return `M${cx - half} ${top} H${cx + half} V${cy - half} H${right} V${cy + half} H${cx + half} V${bottom} H${cx - half} V${cy + half} H${left} V${cy - half} H${cx - half} Z`;
@@ -40,7 +62,7 @@ const saltirePoints = (W) => {
 const nordicCross = (W, withBorder) => {
   const cx = W * 0.37;
   return [
-    field(W),
+    ...fieldCorners(W, cx, H / 2),
     ...(withBorder
       ? [{ id: 'cross-border', label: 'Cross border', type: 'path', attrs: { d: crossPath(W, cx, H / 2, 58) } }]
       : []),
@@ -91,7 +113,7 @@ const TEMPLATES = {
   },
   saltire: {
     caption: 'X cross: like Scotland.',
-    regions: (W) => [field(W), polygon('saltire', 'X cross', saltirePoints(W))]
+    regions: (W) => [...fieldTriangles(W), polygon('saltire', 'X cross', saltirePoints(W))]
   },
   plus: {
     caption: 'Plus cross: like Switzerland.',

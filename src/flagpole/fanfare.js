@@ -41,6 +41,8 @@ export const setFanfareMuted = (muted) => {
   if (masterGain) masterGain.gain.value = muted ? 0 : VOLUME;
 };
 
+export const getAudioContext = () => audioContext;
+
 // Browsers only allow sound after a tap, so call this from the Raise it! button.
 export const prepareFanfare = () => {
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
