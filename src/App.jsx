@@ -14,6 +14,7 @@ import {
 } from './audio/player.js';
 import ColorPalette from './components/ColorPalette.jsx';
 import FlagCanvas from './components/FlagCanvas.jsx';
+import IntroSong from './components/IntroSong.jsx';
 import CountrySelect from './components/CountrySelect.jsx';
 import SpeechButton from './components/SpeechButton.jsx';
 import PaintedFlag from './components/PaintedFlag.jsx';
@@ -529,6 +530,7 @@ function App() {
               many you can complete.
             </p>
           </div>
+          <IntroSong />
           <div className="selection-tabs" aria-label="Choose game mode">
             <button
               className="active"

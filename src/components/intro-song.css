@@ -1,0 +1,36 @@
+.intro-song {
+  margin-bottom: 28px;
+}
+
+.intro-song p {
+  margin: 12px 0 0;
+}
+
+.action-button.intro-song-button {
+  padding-inline: 20px;
+  background: #ffd9ec;
+}
+
+/* The size stays the same for every flag, so the page below does not jump. */
+.intro-song-stage {
+  width: min(420px, 100%);
+  height: 270px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 3px solid #111111;
+  border-radius: 8px;
+  background: #eaf6ff;
+  box-shadow: 5px 5px 0 #111111;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.intro-song-flag {
+  height: 160px;
+  max-width: 100%;
+}

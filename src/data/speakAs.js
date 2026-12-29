@@ -253,5 +253,6 @@ export const speakAs = {
     hello: say('Dumela', 'doo-meh-lah'),
     goodbye: say('Sala sentle', 'sah-lah sen-tleh')
   },
-  grenada: { name: 'Gruh-nay-duh', capital: 'Saint George\'s' }
+  grenada: { name: 'Gruh-nay-duh', capital: 'Saint George\'s' },
+  dominica: { name: 'Dom-in-ee-kuh', capital: 'Roh-zoh' }
 };

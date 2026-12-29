@@ -217,6 +217,8 @@ export const nameClips = {
   "botswana/capital": "Gaborone",
   "grenada/name": "Grenada",
   "grenada/capital": "St. George's",
+  "dominica/name": "Dominica",
+  "dominica/capital": "Roseau",
   "chad/name": "Chad",
   "monaco/name": "Monaco",
   "ivory-coast/name": "Côte d'Ivoire",

@@ -426,5 +426,9 @@ export const animalFacts = {
   grenada: {
     animal: 'Grenada dove',
     fact: 'This shy dove is Grenada\'s national bird. It lives nowhere else in the world, and only a small number are left.'
+  },
+  dominica: {
+    animal: 'Sisserou parrot',
+    fact: 'This big purple and green parrot lives wild only in Dominica. It is on the flag, one of the very few flags in the world with purple!'
   }
 };

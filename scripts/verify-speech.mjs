@@ -5,6 +5,7 @@ import { SPEECH_FIELDS, getRecording, getSpokenParts, getTextRecording, planSpee
 import { animalFacts } from '../src/data/animalFacts.js';
 import { countryFacts } from '../src/data/countryFacts.js';
 import { flags } from '../src/data/flags.js';
+import { introSongCues } from '../src/data/introSong.js';
 import { allFlags } from '../src/data/libraryFlags.js';
 import { speakAs } from '../src/data/speakAs.js';
 import { speechLanguages } from '../src/data/speechLanguages.js';
@@ -57,6 +58,15 @@ twinPairs.forEach((pair) => {
   hasClip(getTextRecording(pair.noteSpeech || pair.note), `${pair.id} note`);
 });
 assert.equal(getTextRecording('My robot flag'), null);
+
+// The country song names every country once, in order of time.
+assert.deepEqual(
+  introSongCues.map(([, id]) => id).filter(Boolean).sort(),
+  [...ids].sort(),
+  'the song is out of date: run scripts/make-intro-song.mjs'
+);
+introSongCues.forEach(([time], index) => assert.ok(index === 0 || time > introSongCues[index - 1][0]));
+assert.ok(existsSync(new URL('../public/intro-song.mp3', import.meta.url)));
 
 const pick = (id, field, voices, options) => planSpeech(id, field, voices, options)[0];
 assert.equal(pick('angola', 'hello', [english, voice('pt-BR'), voice('pt-PT')]).lang, 'pt-PT');

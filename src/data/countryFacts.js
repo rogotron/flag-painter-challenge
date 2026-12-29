@@ -640,5 +640,11 @@ export const countryFacts = {
     language: 'English',
     hello: 'Hello',
     goodbye: 'Goodbye'
+  },
+  dominica: {
+    capital: 'Roseau',
+    language: 'English',
+    hello: 'Hello',
+    goodbye: 'Goodbye'
   }
 };

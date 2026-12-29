@@ -30,6 +30,11 @@ export const COLORS = {
   brown: '#8b5a2b',
   cyprusCopper: '#d57800',
   darkGreen: '#0b6e3f',
+  dominicaBrown: '#9c4a00',
+  dominicaGreen: '#046a38',
+  dominicaPurple: '#9063cd',
+  dominicaRed: '#d50032',
+  dominicaYellow: '#ffcd00',
   ethiopiaBlue: '#0f47af',
   green: '#168a4a',
   grenadaGreen: '#007a5e',
@@ -72,6 +77,16 @@ export const starPoints = (cx, cy, outer, inner, points = 5) => {
 };
 
 const starPath = (cx, cy, outer, inner, points = 5) => `M ${starPoints(cx, cy, outer, inner, points)} Z`;
+
+// Ten stars in a circle, each with one point facing outward. Every second one is upside down.
+const starRingPath = (cx, cy, radius, outer) =>
+  Array.from({ length: 10 }, (_, index) => {
+    const angle = (index * Math.PI) / 5;
+    const x = cx + Math.sin(angle) * radius;
+    const y = cy - Math.cos(angle) * radius;
+    const size = index % 2 === 0 ? outer : -outer;
+    return starPath(x, y, size, size * 0.382);
+  }).join(' ');
 
 const usStarPath = () => {
   const stars = [];
@@ -140,11 +155,11 @@ const splitField = ({ id, label, correctColor, hint }, pieces) =>
     })
   );
 
-const cornersAround = (x, y) => ({
+const cornersAround = (x, y, width = 300, height = 200) => ({
   'top left': `0,0 ${x},0 ${x},${y} 0,${y}`,
-  'top right': `${x},0 300,0 300,${y} ${x},${y}`,
-  'bottom left': `0,${y} ${x},${y} ${x},200 0,200`,
-  'bottom right': `${x},${y} 300,${y} 300,200 ${x},200`
+  'top right': `${x},0 ${width},0 ${width},${y} ${x},${y}`,
+  'bottom left': `0,${y} ${x},${y} ${x},${height} 0,${height}`,
+  'bottom right': `${x},${y} ${width},${y} ${width},${height} ${x},${height}`
 });
 
 const unionTriangles = {
@@ -1842,6 +1857,38 @@ export const flags = [
       region({ id: 'bottom-stars', label: 'Three bottom stars', type: 'path', attrs: { d: `${starPath(150, 279, 19.5, 7.5)} ${starPath(250, 279, 19.5, 7.5)} ${starPath(350, 279, 19.5, 7.5)}` }, correctColor: COLORS.grenadaYellow, strokeWidth: 2, hint: 'The stars in the border are yellow.' }),
       region({ id: 'nutmeg-seed', label: 'Nutmeg seed', type: 'path', attrs: { d: 'M83.9 149 C94.7 153.1 105.5 163.8 109.5 174.7 L100.1 180.1 L92 185.4 C85.3 176 81.2 161.2 83.9 149 Z' }, correctColor: COLORS.grenadaRed, strokeWidth: 2, hint: 'The seed peeking out of the nutmeg is red.' }),
       region({ id: 'nutmeg-pod', label: 'Nutmeg pod', type: 'path', attrs: { d: 'M62.3 111.2 C71.8 131.4 42 173.3 92 185.4 C85.3 176 81.2 161.2 83.9 149 C94.7 153.1 105.5 163.8 109.5 174.7 C128.4 123.3 74.5 128.8 62.3 111.2 Z' }, correctColor: COLORS.grenadaYellow, strokeWidth: 2, hint: 'The nutmeg pod is yellow. Grenada is called the Island of Spice!' })
+    ]
+  },
+  {
+    viewBox: '0 0 600 300',
+    id: 'dominica',
+    name: 'Dominica',
+    difficulty: 'hard',
+    mapPosition: { x: 29.9, y: 52.94, region: 'caribbean' },
+    palette: [
+      { name: 'Green', hex: COLORS.dominicaGreen },
+      { name: 'Yellow', hex: COLORS.dominicaYellow },
+      { name: 'Black', hex: COLORS.pureBlack },
+      color('white'),
+      { name: 'Red', hex: COLORS.dominicaRed },
+      { name: 'Purple', hex: COLORS.dominicaPurple },
+      { name: 'Brown', hex: COLORS.dominicaBrown }
+    ],
+    previewColors: [COLORS.dominicaGreen, COLORS.dominicaRed, COLORS.dominicaPurple],
+    regions: [
+      ...splitField({ id: 'green-field', label: 'Green field', correctColor: COLORS.dominicaGreen, hint: 'The background is green, like the rainforests of Dominica.' }, cornersAround(300, 150, 600, 300)),
+      region({ id: 'vertical-yellow-stripe', label: 'Vertical yellow stripe', type: 'rect', attrs: { x: 262.5, y: 0, width: 25, height: 300 }, correctColor: COLORS.dominicaYellow, strokeWidth: 3, hint: 'The left stripe of the cross is yellow.' }),
+      region({ id: 'vertical-black-stripe', label: 'Vertical black stripe', type: 'rect', attrs: { x: 287.5, y: 0, width: 25, height: 300 }, correctColor: COLORS.pureBlack, strokeWidth: 3, hint: 'The middle stripe of the cross is black.' }),
+      region({ id: 'vertical-white-stripe', label: 'Vertical white stripe', type: 'rect', attrs: { x: 312.5, y: 0, width: 25, height: 300 }, correctColor: COLORS.white, strokeWidth: 3, hint: 'The right stripe of the cross is white.' }),
+      region({ id: 'horizontal-yellow-stripe', label: 'Horizontal yellow stripe', type: 'rect', attrs: { x: 0, y: 112.5, width: 600, height: 25 }, correctColor: COLORS.dominicaYellow, strokeWidth: 3, hint: 'The top stripe of the cross is yellow.' }),
+      region({ id: 'horizontal-black-stripe', label: 'Horizontal black stripe', type: 'rect', attrs: { x: 0, y: 137.5, width: 600, height: 25 }, correctColor: COLORS.pureBlack, strokeWidth: 3, hint: 'The middle stripe of the cross is black.' }),
+      region({ id: 'horizontal-white-stripe', label: 'Horizontal white stripe', type: 'rect', attrs: { x: 0, y: 162.5, width: 600, height: 25 }, correctColor: COLORS.white, strokeWidth: 3, hint: 'The bottom stripe of the cross is white.' }),
+      region({ id: 'red-circle', label: 'Center circle', type: 'circle', attrs: { cx: 300, cy: 150, r: 75 }, correctColor: COLORS.dominicaRed, strokeWidth: 3, hint: 'The big circle in the middle is red.' }),
+      region({ id: 'ten-stars', label: 'Ten stars', type: 'path', attrs: { d: starRingPath(300, 150, 60, 10) }, correctColor: COLORS.dominicaGreen, strokeWidth: 1.5, hint: 'The ten stars are green, one for each parish of Dominica.' }),
+      region({ id: 'branch', label: 'Branch', type: 'path', attrs: { d: 'M 272.8 184.3 C 277.1 184 275.9 178.7 281 178.7 C 286.5 178.7 285.8 182.4 287.2 184.5 L 321.7 183.8 C 326.5 183.8 326.5 192 321.7 192 L 277.3 192.4 Z' }, correctColor: COLORS.dominicaBrown, strokeWidth: 1.5, hint: 'The parrot sits on a brown branch.' }),
+      region({ id: 'parrot-head-and-chest', label: 'Parrot head and chest', type: 'path', attrs: { d: 'M 288.2 120.6 C 281.4 134.3 279.7 161.6 302 174.1 L 308.7 161.6 L 301.9 124 Z M 286.5 109 C 286.9 97.7 303.2 97.7 308.7 104.4 C 311.8 108.2 314.2 111.2 316.7 112.8 L 310.8 112.4 L 317.2 115.5 L 313.1 117.2 L 319.8 120.1 L 315.5 122 L 321.2 124.4 L 317.2 126.8 L 322.2 128.7 C 319 132.9 310.4 132.6 305.3 125.4 L 303.2 115.2 C 298.5 116.5 293.3 115.7 290.3 113.5 Z M 295.6 107 a 1.1 1.1 0 1 0 0.01 0 Z' }, correctColor: COLORS.dominicaPurple, strokeWidth: 1.5, hint: 'The Sisserou parrot has a purple head and chest. Purple is very rare on flags!' }),
+      region({ id: 'parrot-wing-and-tail', label: 'Parrot wing and tail', type: 'path', attrs: { d: 'M 289.9 113.8 C 286.9 118.1 286.9 122.3 289.1 123.7 L 298.5 127.8 L 307.3 127.1 L 303.2 115.2 C 298.5 116.5 293.3 115.7 289.9 113.8 Z M 304.8 158.7 L 302 174.1 L 293.7 167.8 C 294 173.6 295 177 298.5 179 C 299.3 183.8 305.3 185 312.1 183.1 L 311.8 194.1 L 316.9 201.4 L 321 196.8 C 322.9 194.1 323.6 185.5 323.1 177 Z M 298.5 126.1 C 300.5 122 305.3 122.8 307.3 125.8 C 319 137.7 328.3 161.6 325.1 169.3 C 326.3 175.3 326.5 180.4 325.8 186.2 C 323.2 178.7 319.8 174.4 316.4 171 C 303.6 160.8 297.3 142.8 298.5 126.1 Z' }, correctColor: COLORS.dominicaGreen, strokeWidth: 1.5, hint: 'The parrot has a green wing, neck and tail.' }),
+      region({ id: 'parrot-beak-and-claws', label: 'Parrot beak and claws', type: 'path', attrs: { d: 'M 289.9 107.8 C 284.8 105.8 281.4 108.7 281.9 112.9 L 283.3 118.2 L 284.8 115.3 C 288.2 116.4 291.3 114.7 291.1 111.7 Z M 298.5 182.3 C 293 184.7 293.3 194.4 299.8 194.9 L 311.4 194.9 C 312.8 192.4 307.9 191.7 307.5 188.4 C 307.9 185.2 310.8 185.2 311.8 183.5 Z' }, correctColor: COLORS.dominicaYellow, strokeWidth: 1.5, hint: 'The beak and claws are yellow.' })
     ]
   }
 ];

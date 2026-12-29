@@ -44,6 +44,7 @@ npm run build
 - `src/audio/player.js` plays a clip when there is one and falls back to the device's voice.
 - Hello and goodbye use human recordings where available. Country names and capitals are spoken by Puck, questions and Twin Flags notes by Heart: two [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) voices (Apache 2.0), saved in `public/voices`.
 - After adding a country, run `scripts/make-voice-clips.mjs` (its first lines explain how).
+- After adding a country, also run `scripts/make-intro-song.mjs`. It makes the country song on the home screen (`public/intro-song.mp3`): an original tune with six Kokoro voices taking turns to name every country in rhyming lines. The words are in `LYRICS`, the voices in `SINGERS`, and `src/data/introSong.js` tells `src/components/IntroSong.jsx` which flag to show when.
 - `src/audio/speechPlan.js` chooses the words, language and voice.
 - `src/data/speakAs.js` holds optional spoken text for names, capitals and greetings, separate from the text on screen.
 - `/voice-test` is a parent-only page, not linked from the game, for hearing every field on a device.

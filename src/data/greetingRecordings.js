@@ -67,5 +67,6 @@ export const greetingRecordings = {
   'antigua-and-barbuda': recording(englishHello),
   'st-vincent': recording(englishHello),
   barbados: recording(englishHello),
-  grenada: recording(englishHello)
+  grenada: recording(englishHello),
+  dominica: recording(englishHello)
 };

@@ -105,5 +105,6 @@ export const speechLanguages = {
   barbados: 'en-BB',
   lesotho: 'st-LS',
   botswana: 'tn-BW',
-  grenada: 'en'
+  grenada: 'en',
+  dominica: 'en'
 };
